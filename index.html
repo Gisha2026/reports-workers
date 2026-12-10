@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Gisha_Ops v1483CL | גישה</title>
+<title>Gisha_Ops v1484CL | גישה</title>
 <link href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;&lt;rect width='32' height='32' fill='%2300897B' rx='4'/&gt;&lt;text x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'&gt;ג&lt;/text&gt;&lt;/svg&gt;" rel="icon"/>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -218,6 +218,17 @@ tr.sum-row td{background:#e8f5e9!important;font-weight:bold;font-size:10px;paddi
 
 .wdw-fx-calc-btn{display:inline-block;margin:6px 4px 6px 0;padding:6px 14px;background:#166534;color:#fff;border:none;border-radius:5px;cursor:pointer;font-size:12px;font-weight:500}.wdw-fx-clear-btn{display:inline-block;margin:6px 0 6px 4px;padding:6px 14px;background:#fff;color:#b91c1c;border:1px solid #fca5a5;border-radius:5px;cursor:pointer;font-size:12px}</style>
 <script id="v1478CL-helpers">
+
+window.__v1484BadgeOk=function(w,year){
+  try{
+    if(!w) return false;
+    var st=String(w.startMonth||w.startDate||'').substring(0,4);
+    if(!/^\d{4}$/.test(st)) return true;
+    var y=year;
+    if(y==null||!isFinite(parseInt(y,10))){ y=(typeof window.wdwCurrentViewYear==='function')?window.wdwCurrentViewYear():((window.S&&window.S.year)||new Date().getFullYear()); }
+    return String(parseInt(y,10))===st;
+  }catch(e){ return true; }
+};
 (function(){
   window.v1478LastYear=function(){
     var ty=new Date().getFullYear(), last=ty+5;
@@ -389,7 +400,7 @@ window.wdwGoAnnual = function(){ window.WDW_VIEW_MODE = 'annual'; };
 <div class="topbar">
 <div class="topbar-right">
 <div class="topbar-logo">ג</div>
-<span class="topbar-title">Gisha_Ops v1483CL</span>
+<span class="topbar-title">Gisha_Ops v1484CL</span>
 </div>
 <div class="topbar-center">עמותת גישה — מערכת ניהול שעות ותרומות</div>
 <div class="topbar-left">
@@ -4689,7 +4700,7 @@ function sendEmail(){
     const roleOpts=(S.roles||[]).map(role=>`<option value="${esc(role)}" ${w.role===role?'selected':''}>${esc(role)}</option>`).join('');
     const daysCount=wd.length;
     const daysAlert=(daysCount<5)?`<span style="font-size:11px;color:#e65100;background:#fff3e0;padding:2px 6px;border-radius:10px;">${daysCount} ימים</span>`:'<span></span>';
-    const costBasisAlert=(w.costBasis==='proportional')?`<span style="font-size:11px;color:#0c447c;background:#e6f1fb;padding:2px 6px;border-radius:10px;">יחסי</span>`:'<span></span>';
+    const costBasisAlert=(w.costBasis==='proportional' && window.__v1484BadgeOk(w,window.S&&window.S.year))?`<span style="font-size:11px;color:#0c447c;background:#e6f1fb;padding:2px 6px;border-radius:10px;">יחסי</span>`:'<span></span>';
     const upBtn=w.active?`<button class="ord-btn" onclick="moveW(${i},-1)" style="width:26px;height:26px;border:1px solid #ddd;border-radius:4px;background:#fff;cursor:pointer;font-size:12px;padding:0;">↑</button>`:'<span></span>';
     const downBtn=w.active?`<button class="ord-btn" onclick="moveW(${i},1)" style="width:26px;height:26px;border:1px solid #ddd;border-radius:4px;background:#fff;cursor:pointer;font-size:12px;padding:0;">↓</button>`:'<span></span>';
     r.innerHTML=`
@@ -8171,7 +8182,7 @@ def run(wb_b64, writes_json, employer_costs_json='{}'):
     ver_sheets = [s for s in wb.sheetnames if s.strip() in ['תורמים','donors']]
     if ver_sheets:
         vs = wb[ver_sheets[0]]
-        vs.cell(1, 5).value = 'v1483CL'
+        vs.cell(1, 5).value = 'v1484CL'
 
     out = io.BytesIO()
     wb.save(out)
@@ -10707,8 +10718,8 @@ window.reactivateWorker=function(i){if(!S||!S.workers||!S.workers[i])return;var 
 
   function finalVersion(){
     try{
-      document.title=document.title.replace(/v\d+(CH|CL)/,'v1483CL');
-      var t=document.querySelector('.topbar-title'); if(t)t.textContent='Gisha_Ops v1483CL';
+      document.title=document.title.replace(/v\d+(CH|CL)/,'v1484CL');
+      var t=document.querySelector('.topbar-title'); if(t)t.textContent='Gisha_Ops v1484CL';
     }catch(e){}
   }
   document.addEventListener('DOMContentLoaded',function(){installMonthUiHook();setTimeout(transformMonthTables,0);setTimeout(finalVersion,0);});
@@ -10829,9 +10840,9 @@ window.wdwCheckEnded = function(){};
 <script id="v1413CL-dom-balance-calc-fix">
 (function(){
   'use strict';
-  var VERSION='Gisha_Ops v1483CL';
+  var VERSION='Gisha_Ops v1484CL';
   function n(v){var x=parseFloat(String(v==null?'':v).replace(/,/g,''));return isFinite(x)?x:0;}
-  function setVersion(){try{var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1483CL');}catch(e){}}
+  function setVersion(){try{var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1484CL');}catch(e){}}
   function donor(){var S=window.S||{}, id=window.WDW_EDIT_DONOR_ID;return (S.wdw&&S.wdw.donors||[]).find(function(d){return String(d.id)===String(id);})||null;}
   function donorBudget(d){return n(d&&(d.totalBudget||d.budget||d.totalAmount||d.totalPeriodAmount));}
   function pfxSeenBefore(current){
@@ -10993,11 +11004,11 @@ window.v780AutoRedistribute=function(posid,workerIdx,changedMonth){
 <script id="v1413CL-annual-dropdown-only">
 (function(){
   'use strict';
-  var VERSION='Gisha_Ops v1483CL';
+  var VERSION='Gisha_Ops v1484CL';
 
   function setV(){
     try{
-      document.title=document.title.replace(/v\d+(CH|CL)/,'v1483CL');
+      document.title=document.title.replace(/v\d+(CH|CL)/,'v1484CL');
       var t=document.querySelector('.topbar-title');
       if(t) t.textContent=VERSION;
     }catch(e){}
@@ -11094,7 +11105,7 @@ window.v780AutoRedistribute=function(posid,workerIdx,changedMonth){
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Gisha_Ops v1483CL | גישה</title>
+<title>Gisha_Ops v1484CL | גישה</title>
 <link href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;&lt;rect width='32' height='32' fill='%2300897B' rx='4'/&gt;&lt;text x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'&gt;ג&lt;/text&gt;&lt;/svg&gt;" rel="icon"/>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -11639,7 +11650,7 @@ async function initPyodide(){
 <div class="topbar">
 <div class="topbar-right">
 <div class="topbar-logo">ג</div>
-<span class="topbar-title">Gisha_Ops v1483CL</span>
+<span class="topbar-title">Gisha_Ops v1484CL</span>
 </div>
 <div class="topbar-center">עמותת גישה — מערכת ניהול שעות</div>
 <div class="topbar-left">
@@ -12809,10 +12820,10 @@ function mkWRow(w,i){
     statusHtml += ` <span class="badge-days">${daysCount} ימים</span>`;
   }
   const roleOpts=(S.roles||[]).map(r=>`<option value="${r}" ${(w.role===r)?'selected':''}>${r}</option>`).join('');
-  const costBasisBadge = w.costBasis==='proportional' ? ' <span class="badge-days" style="background:#e6f1fb;color:#0c447c;">יחסי</span>' : '';
+  const costBasisBadge = (w.costBasis==='proportional' && window.__v1484BadgeOk(w,window.S&&window.S.year)) ? ' <span class="badge-days" style="background:#e6f1fb;color:#0c447c;">יחסי</span>' : '';
   // v1413CL: תגית "עלות ידנית" - מופיעה בכל מקום שהעובד מוצג ברשימה, כדי
   // שיהיה ברור מיד שהחישוב האוטומטי לא בשימוש עבורו.
-  const manualCostBadge = (w.manualMonthlyCost>0) ? ' <span class="badge-days" style="background:#eeedfe;color:#3c3489;" title="עלות מעביד חודשית ידנית: '+w.manualMonthlyCost+' ₪">עלות ידנית</span>' : '';
+  const manualCostBadge = (w.manualMonthlyCost>0 && window.__v1484BadgeOk(w,window.S&&window.S.year)) ? ' <span class="badge-days" style="background:#eeedfe;color:#3c3489;" title="עלות מעביד חודשית ידנית: '+w.manualMonthlyCost+' ₪">ידני</span>' : '';
   r.innerHTML=`
     <span class="wname">${w.name}</span>
     <span style="font-size:11px;color:#555;">
@@ -16593,8 +16604,8 @@ function v1382OpenModalFresh(modalId){
     const roleOpts=(S.roles||[]).map(role=>`<option value="${esc(role)}" ${w.role===role?'selected':''}>${esc(role)}</option>`).join('');
     const daysCount=wd.length;
     const daysAlert=(daysCount<5)?`<span style="font-size:11px;color:#e65100;background:#fff3e0;padding:2px 6px;border-radius:10px;">${daysCount} ימים</span>`:'<span></span>';
-    const costBasisAlert=(w.costBasis==='proportional')?`<span style="font-size:11px;color:#0c447c;background:#e6f1fb;padding:2px 6px;border-radius:10px;">יחסי</span>`:'<span></span>';
-    const manualCostAlert=(w.manualMonthlyCost>0)?`<span style="font-size:11px;color:#3c3489;background:#eeedfe;padding:2px 6px;border-radius:10px;" title="עלות מעביד חודשית ידנית: ${w.manualMonthlyCost} ILS">עלות ידנית</span>`:'<span></span>';
+    const costBasisAlert=(w.costBasis==='proportional' && window.__v1484BadgeOk(w,window.S&&window.S.year))?`<span style="font-size:11px;color:#0c447c;background:#e6f1fb;padding:2px 6px;border-radius:10px;">יחסי</span>`:'<span></span>';
+    const manualCostAlert=(w.manualMonthlyCost>0 && window.__v1484BadgeOk(w,window.S&&window.S.year))?`<span style="font-size:11px;color:#3c3489;background:#eeedfe;padding:2px 6px;border-radius:10px;" title="עלות מעביד חודשית ידנית: ${w.manualMonthlyCost} ILS">ידני</span>`:'<span></span>';
     const startMonthAlert=w.startMonth?`<span style="font-size:11px;color:#08403a;background:#e1f5ee;padding:2px 6px;border-radius:10px;" title="תאריך התחלת עבודה">${fmtMonth(w.startMonth)}</span>`:'<span></span>';
     const upBtn=w.active?`<button class="ord-btn" onclick="moveW(${i},-1)" style="width:26px;height:26px;border:1px solid #ddd;border-radius:4px;background:#fff;cursor:pointer;font-size:12px;padding:0;">↑</button>`:'<span></span>';
     const downBtn=w.active?`<button class="ord-btn" onclick="moveW(${i},1)" style="width:26px;height:26px;border:1px solid #ddd;border-radius:4px;background:#fff;cursor:pointer;font-size:12px;padding:0;">↓</button>`:'<span></span>';
@@ -21716,7 +21727,7 @@ window.calcWorkerPctV556 = window.calcWorkerPct; // v1413CL: שם ייחודי �
     var rows=Object.keys(dm).map(function(k){return dm[k]}).sort(function(a,b){var ak=(a.kind==='בסיס'?0:1),bk=(b.kind==='בסיס'?0:1);return ak-bk || a.donor.localeCompare(b.donor,'he') || a.role.localeCompare(b.role,'he');});
     var h='<div class="v486-detail-box"><div class="v486-detail-title">'+esc(row.name)+' — פירוט לפי תורמים וחודשים</div><table class="v486-detail-matrix"><thead><tr><th>תורם / פרויקט</th><th class="v487-annual-th">שנתי</th>';for(var i=0;i<12;i++)h+='<th>'+esc(ml(i).slice(0,3))+'</th>';h+='</tr></thead><tbody>';if(!rows.length)h+='<tr><td colspan="14" class="v486-empty">אין פירוט</td></tr>';rows.forEach(function(d){var av=annual(d.months);h+='<tr class="'+(d.kind==='החלפה'?'v731-repl-row':'v731-base-row')+'"><td class="v486-donor-name">'+rowLabel(d,mode)+'</td><td class="v486-pct v487-annual-cell '+tierClass(cls(av),av)+'">'+fmt(av)+'</td>';d.months.forEach(function(v,mi){var title=(d.notes[mi]||[]).map(function(r){return (r.kind||'')+' '+fmt(r.pct)+(r.replaces?' | מחליף את: '+r.replaces:'')+' | '+(r.start||'—')+' עד '+(r.end||'—')}).join('\n');h+='<td class="v486-pct '+tierClass(clsMonth(v,av),v)+'" title="'+esc(title)+'">'+fmt(v)+'</td>';});h+='</tr>';});return h+'</tbody></table><div class="v486-detail-note">בסיס והחלפות מוצגים בשורות נפרדות.</div></div>';
   }
-  window.v590RenderMonthlyPct=window.v486RenderMonthlyPct=function(){var root=document.getElementById('wdw-monthlypct');if(!root)return;var _S=window.S||(typeof S!=='undefined'?S:null);var ye=document.getElementById('v486-monthlypct-year')||document.getElementById('v485-monthlypct-year')||document.getElementById('v484-monthlypct-year'), me=document.getElementById('v486-monthlypct-mode')||document.getElementById('v485-monthlypct-mode')||document.getElementById('v484-monthlypct-mode');var year=ye?parseInt(ye.value,10):((_S&&_S.year)||new Date().getFullYear()), mode=me?me.value:'worker', rows=group(collect(year),mode);var h='<div class="v486-monthly-shell"><div class="v486-head"><div><div class="v486-title">אחוז משרה</div><div class="v486-sub">שיוך חודשי לתורמים לפי '+(mode==='role'?'תפקיד':'עובד')+' — בסיס + החלפות</div></div><div class="v486-controls"><label>שנה<select id="v486-monthlypct-year">';var end=Math.max(new Date().getFullYear()+5,year+2,2028);for(var y=2024;y<=end;y++)h+='<option value="'+y+'" '+(y===year?'selected':'')+'>'+y+'</option>';h+='</select></label><label>תצוגה<select id="v486-monthlypct-mode"><option value="worker" '+(mode==='worker'?'selected':'')+'>עובד</option><option value="role" '+(mode==='role'?'selected':'')+'>תפקיד</option></select></label><button onclick=\"wdwExportMonthlyPctXlsx()\" style=\"margin-right:4px;padding:6px 12px;background:#00897B;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:13px;font-weight:500\">&#11015; אקסל</button></div></div><div class="v486-note">לחיצה על שורת עובד/תפקיד פותחת או סוגרת פירוט לפי תורמים וחודשים.</div><div class="v486-table-wrap"><table class="v486-table"><thead><tr><th>'+(mode==='role'?'תפקיד':'עובד')+'</th><th class="v487-annual-th">שנתי</th>';for(var i=0;i<12;i++)h+='<th>'+esc(ml(i).slice(0,3))+'</th>';h+='</tr></thead><tbody>';if(!rows.length)h+='<tr><td colspan="14" class="v486-empty">אין נתוני שיוך להצגה לשנה זו</td></tr>';rows.forEach(function(r,idx){var id='v486MonthlyPctDetail_'+idx, av=annual(r.months); var _mw=(window.S&&window.S.workers||[]).find(function(x){return x&&x.name===r.name;}); var _manualBadge=(_mw&&_mw.manualMonthlyCost>0)?' <span style="background:#eeedfe;color:#3c3489;font-size:10px;padding:2px 8px;border-radius:10px" title="עלות מעביד חודשית ידנית: '+_mw.manualMonthlyCost+' ILS">עלות ידנית</span>':''; h+='<tr class="v486-main-row" onclick="v486ToggleMonthlyPct(\''+id+'\')"><td class="v486-name">'+esc(r.name)+_manualBadge+'</td><td class="v486-pct v487-annual-cell '+tierClass(cls(av),av)+'">'+fmt(av)+'</td>';r.months.forEach(function(v){h+='<td class="v486-pct '+tierClass(clsMonth(v,av),v)+'">'+fmt(v)+'</td>';});h+='</tr><tr id="'+id+'" class="v486-detail-row" style="display:none"><td colspan="14">'+detail(r,mode)+'</td></tr>';});root.innerHTML=h+'</tbody></table></div></div>';};
+  window.v590RenderMonthlyPct=window.v486RenderMonthlyPct=function(){var root=document.getElementById('wdw-monthlypct');if(!root)return;var _S=window.S||(typeof S!=='undefined'?S:null);var ye=document.getElementById('v486-monthlypct-year')||document.getElementById('v485-monthlypct-year')||document.getElementById('v484-monthlypct-year'), me=document.getElementById('v486-monthlypct-mode')||document.getElementById('v485-monthlypct-mode')||document.getElementById('v484-monthlypct-mode');var year=ye?parseInt(ye.value,10):((_S&&_S.year)||new Date().getFullYear()), mode=me?me.value:'worker', rows=group(collect(year),mode);var h='<div class="v486-monthly-shell"><div class="v486-head"><div><div class="v486-title">אחוז משרה</div><div class="v486-sub">שיוך חודשי לתורמים לפי '+(mode==='role'?'תפקיד':'עובד')+' — בסיס + החלפות</div></div><div class="v486-controls"><label>שנה<select id="v486-monthlypct-year">';var end=Math.max(new Date().getFullYear()+5,year+2,2028);for(var y=2024;y<=end;y++)h+='<option value="'+y+'" '+(y===year?'selected':'')+'>'+y+'</option>';h+='</select></label><label>תצוגה<select id="v486-monthlypct-mode"><option value="worker" '+(mode==='worker'?'selected':'')+'>עובד</option><option value="role" '+(mode==='role'?'selected':'')+'>תפקיד</option></select></label><button onclick=\"wdwExportMonthlyPctXlsx()\" style=\"margin-right:4px;padding:6px 12px;background:#00897B;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:13px;font-weight:500\">&#11015; אקסל</button></div></div><div class="v486-note">לחיצה על שורת עובד/תפקיד פותחת או סוגרת פירוט לפי תורמים וחודשים.</div><div class="v486-table-wrap"><table class="v486-table"><thead><tr><th>'+(mode==='role'?'תפקיד':'עובד')+'</th><th class="v487-annual-th">שנתי</th>';for(var i=0;i<12;i++)h+='<th>'+esc(ml(i).slice(0,3))+'</th>';h+='</tr></thead><tbody>';if(!rows.length)h+='<tr><td colspan="14" class="v486-empty">אין נתוני שיוך להצגה לשנה זו</td></tr>';rows.forEach(function(r,idx){var id='v486MonthlyPctDetail_'+idx, av=annual(r.months); var _mw=(window.S&&window.S.workers||[]).find(function(x){return x&&x.name===r.name;}); var _manualBadge=(_mw&&_mw.manualMonthlyCost>0&&window.__v1484BadgeOk(_mw,(typeof year!=='undefined'?year:null)))?' <span style="background:#eeedfe;color:#3c3489;font-size:10px;padding:2px 8px;border-radius:10px" title="עלות מעביד חודשית ידנית: '+_mw.manualMonthlyCost+' ILS">ידני</span>':''; h+='<tr class="v486-main-row" onclick="v486ToggleMonthlyPct(\''+id+'\')"><td class="v486-name">'+esc(r.name)+_manualBadge+'</td><td class="v486-pct v487-annual-cell '+tierClass(cls(av),av)+'">'+fmt(av)+'</td>';r.months.forEach(function(v){h+='<td class="v486-pct '+tierClass(clsMonth(v,av),v)+'">'+fmt(v)+'</td>';});h+='</tr><tr id="'+id+'" class="v486-detail-row" style="display:none"><td colspan="14">'+detail(r,mode)+'</td></tr>';});root.innerHTML=h+'</tbody></table></div></div>';};
   function rerenderIfOpen(){var root=document.getElementById('wdw-monthlypct');if(root&&root.style.display!=='none')window.v486RenderMonthlyPct();}
   document.addEventListener('click',function(e){if(e.target&&e.target.closest&&e.target.closest('#wdw-btn-monthlypct'))setTimeout(rerenderIfOpen,20);},true);
   document.addEventListener('change',function(e){if(e.target&&e.target.closest&&e.target.closest('#wdw-monthlypct'))setTimeout(rerenderIfOpen,20);},true);
@@ -23025,7 +23036,7 @@ window.v1396ConfirmEndWorker=function(){
       var id='v1200SplitDetail_'+idx;
       var rowBg=(idx%2===1)?' style="background:#f3f2ee"':'';
       var _mw2=(mode==='worker')?((window.S&&window.S.workers||[]).find(function(x){return x&&x.name===g.name;})):null;
-      var manualBadge2=(_mw2&&window.__v1443ManualCostValue&&window.__v1443ManualCostValue(_mw2,year)!=null) /* v1476CL: תגית לפי שנה */?' <span style="background:#eeedfe;color:#3c3489;font-size:10px;padding:2px 8px;border-radius:10px" title="עלות מעביד חודשית ידנית">עלות ידנית</span>':'';
+      var manualBadge2=(_mw2&&window.__v1443ManualCostValue&&window.__v1443ManualCostValue(_mw2,year)!=null&&window.__v1484BadgeOk(_mw2,year)) /* v1476CL: תגית לפי שנה */?' <span style="background:#eeedfe;color:#3c3489;font-size:10px;padding:2px 8px;border-radius:10px" title="עלות מעביד חודשית ידנית">ידני</span>':'';
       h+='<tr class="v486-main-row"'+rowBg+' onclick="v1200ToggleSplitCost(\''+id+'\')"><td class="v486-name">'+esc(g.name)+manualBadge2+'</td>';
       g.months.forEach(function(amt){ h+='<td'+rowBg+'>'+money(amt)+'</td>'; });
       h+='</tr><tr id="'+id+'" class="v486-detail-row" style="display:none"><td colspan="13">'+v1200SplitDetailHtml(g,months,mode)+'</td></tr>';
@@ -23246,7 +23257,7 @@ window.v1396ConfirmEndWorker=function(){
 <script id="v780-funded-positions-ui">
 (function(){
   'use strict';
-  var V='v1483CL';
+  var V='v1484CL';
   function S0(){return window.S || (typeof S!=='undefined'?S:null);} 
   function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function n(x){var v=parseFloat(x);return isFinite(v)?v:0;}
@@ -23589,7 +23600,7 @@ p.assignments.push(a);return p;}
   var oldEdit=window.wdwEditDonor217;window.wdwEditDonor217=function(id){window.WDW_ADD_DONOR_MODE=false;window.WDW_EDIT_DONOR_ID=id;window.WDW_ADD_WORKER_FOR=null;window.V780_EDIT_POSITION_ID=null;if(typeof window.switchWDW==='function')window.switchWDW('input');else window.renderWDWInput();};
   window.wdwCloseEditDonor217=function(){window.WDW_EDIT_DONOR_ID=null;window.WDW_ADD_WORKER_FOR=null;window.V780_EDIT_POSITION_ID=null;window.renderWDWInput();};
   window.renderWDWInput=function(){try{if(typeof initWDW==='function')initWDW();}catch(e){}addStyle();ensureFundedPositions();var div=document.getElementById('wdw-input');if(!div)return;var html=header('WDW — ניהול','');html+='<div class="wdw-panel"><div class="wdw-panel-h"><div><div class="wdw-panel-title">תורמים / פרויקטים לניהול</div><div class="wdw-panel-note"></div></div><button class="wdw-navbtn active" onclick="wdwShowAddDonor217()">+ הוסף תורם</button></div>';if(window.WDW_ADD_DONOR_MODE)html+=addDonorForm();var active=donors().filter(function(d){return !donorStatusEnded(d);}),ended=donors().filter(donorStatusEnded);active.forEach(function(d){html+=donorRow(d);});if(ended.length){html+='<div class="wdw-ended-sep">תרומות / פרויקטים שהסתיימו</div>';ended.forEach(function(d){html+=donorRow(d);});}div.innerHTML=html+'</div></div>';};
-  document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){var t=document.querySelector('.topbar-title');if(t)t.textContent='Gisha_Ops v1483CL';if(document.title.indexOf('v1483CL')===-1)document.title=document.title.replace(/v\d+(CH|CL)/,'v1483CL');},0);});
+  document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){var t=document.querySelector('.topbar-title');if(t)t.textContent='Gisha_Ops v1484CL';if(document.title.indexOf('v1484CL')===-1)document.title=document.title.replace(/v\d+(CH|CL)/,'v1484CL');},0);});
 
   // v1413CL FINAL FIX: wdwSaveNewDonor217 - handles both form types (radio buttons and visual buttons)
   window.wdwSaveNewDonor217 = function(){
@@ -23959,8 +23970,8 @@ p.assignments.push(a);return p;}
   document.addEventListener('DOMContentLoaded',function(){
     try{syncAll();}catch(e){}
     setTimeout(function(){
-      var t=document.querySelector('.topbar-title'); if(t)t.textContent='Gisha_Ops v1483CL';
-      document.title=document.title.replace(/v\d+(CH|CL)/,'v1483CL');
+      var t=document.querySelector('.topbar-title'); if(t)t.textContent='Gisha_Ops v1484CL';
+      document.title=document.title.replace(/v\d+(CH|CL)/,'v1484CL');
     },0);
   });
 })();
@@ -23990,7 +24001,7 @@ p.assignments.push(a);return p;}
 <script id="v1413CL-monthly-cost-final-fix">
 (function(){
   'use strict';
-  var VERSION='Gisha_Ops v1483CL';
+  var VERSION='Gisha_Ops v1484CL';
   function S0(){return window.S || (typeof S!=='undefined'?S:null) || {};}
   function n(v){var x=parseFloat(String(v==null?'':v).replace(/,/g,''));return isFinite(x)?x:0;}
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -24011,7 +24022,7 @@ p.assignments.push(a);return p;}
   window.renderWDWMonthlyCost=function(){var div=document.getElementById('wdw-monthlycost');if(!div)return;var s=S0();if(!s.wdw)s.wdw={};var _vm=s.wdw&&s.wdw.viewMonth;var y=_vm?_vm.substring(0,4):yearNow(); months=monthsOfYear(y), names=workers(), monthNames=['ינו','פבר','מרץ','אפר','מאי','יונ','יול','אוג','ספט','אוק','נוב','דצמ'];var opts='';for(var yy=2024;yy<=Math.max(2031,(window.v1478LastYear?window.v1478LastYear():0));yy++)opts+='<option value="'+yy+'" '+(String(yy)===String(y)?'selected':'')+'>'+yy+'</option>';var html='<div class="wdw-shell"><div class="wdw-top"><div><div class="wdw-title">עלות משרה</div><div class="wdw-sub">עלות עובד, ניצול ושארית לפי חודשים — '+esc(y)+'</div></div><label style="font-size:13px;font-weight:700">שנה <select onchange="if(!window.S.wdw)window.S.wdw={};window.S.wdw.viewMonth=this.value+\'-01\';renderWDWMonthlyCost();" style="padding:6px 10px;border:1px solid #cbd5e1;border-radius:8px">'+opts+'</select></label></div>';html+='<div class="wdw-panel"><div style="overflow-x:auto"><table class="wdw-table" style="min-width:1100px;width:max-content"><thead><tr><th>עובד</th><th>שורה</th>';months.forEach(function(m,i){html+='<th style="text-align:center!important">'+monthNames[i]+'</th>';});html+='<th style="text-align:center!important">שנתי</th></tr></thead><tbody>';if(!names.length){html+='<tr><td colspan="15" style="text-align:center!important;color:#64748b;padding:24px!important">אין עובדים להצגה</td></tr>';}names.forEach(function(name,idx){var annual=costAnnual(name), monthly=annual/12, used=months.map(function(m){return usedFor(name,m,monthly);}), totalUsed=used.reduce(function(a,b){return a+b;},0), bg=idx%2?'#fff':'#f8fafc', labels=['עלות חודשית','נוצל ₪','נוצל %','נשאר ₪','נשאר %'];labels.forEach(function(label,ri){html+='<tr style="background:'+bg+'">';if(ri===0)html+='<td rowspan="5"><b>'+esc(name)+'</b><div class="wdw-muted">'+money(annual)+' שנתי</div></td>';html+='<td><b>'+label+'</b></td>';used.forEach(function(u){var v='',color='#334155';if(ri===0)v=money(monthly);if(ri===1){v=money(u);color=(u>monthly*1.001?'#b91c1c':(u>=monthly*.9?'#b45309':'#1d4ed8'));}if(ri===2){var p=monthly?u/monthly*100:0;v=pct(p);color=(p>100?'#b91c1c':(p>=90?'#b45309':'#1d4ed8'));}if(ri===3){v=money(Math.max(0,monthly-u));color='#15803d';}if(ri===4){v=pct(monthly?Math.max(0,monthly-u)/monthly*100:0);color='#15803d';}html+='<td style="text-align:center!important;color:'+color+'">'+v+'</td>';});var av='';if(ri===0)av=money(annual);if(ri===1)av=money(totalUsed);if(ri===2)av=pct(annual?totalUsed/annual*100:0);if(ri===3)av=money(Math.max(0,annual-totalUsed));if(ri===4)av=pct(annual?Math.max(0,annual-totalUsed)/annual*100:0);html+='<td style="text-align:center!important;font-weight:800;background:#edf2f7">'+av+'</td></tr>';});});html+='</tbody></table></div></div></div>';div.innerHTML=html;};
   function showMonthly(){['org','donor','worker','input','reports','monthlypct','monthlycost'].forEach(function(p){var d=document.getElementById('wdw-'+p);if(d)d.style.display=(p==='monthlycost')?'':'none';var b=document.getElementById('wdw-btn-'+p);if(b){b.style.background=(p==='monthlycost')?'#00897B':'#f0f0f0';b.style.color=(p==='monthlycost')?'white':'#333';b.style.fontWeight=(p==='monthlycost')?'bold':'normal';}});var box=document.querySelector('#tab-wdw .s-sec');if(box){box.style.background='transparent';box.style.boxShadow='none';box.style.padding='0';}window.renderWDWMonthlyCost();}
   var oldSwitch=window.switchWDW;window.switchWDW=function(panel){if(panel==='monthlycost'){showMonthly();return;}if(typeof oldSwitch==='function')return oldSwitch.apply(this,arguments);};
-  document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1483CL');},0);});
+  document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1484CL');},0);});
 })();
 </script>
 
@@ -24019,7 +24030,7 @@ p.assignments.push(a);return p;}
 <script id="v1413CL-monthly-cost-polish-collapse">
 (function(){
   'use strict';
-  var VERSION='Gisha_Ops v1483CL';
+  var VERSION='Gisha_Ops v1484CL';
   window.v929MonthlyCostOpen = window.v929MonthlyCostOpen || {};
 
   function S0(){return window.S || (typeof S!=='undefined'?S:null) || {};}
@@ -24041,7 +24052,7 @@ p.assignments.push(a);return p;}
   function monthCount(st,en){st=ym(st);en=ym(en);if(!st||!en)return 12;var sy=+st.slice(0,4), sm=+st.slice(5,7), ey=+en.slice(0,4), em=+en.slice(5,7);return Math.max(1,(ey-sy)*12+(em-sm)+1);}
   function rowAmount(w,d,m,monthlyCost){if(!rowActive(w,d,m))return 0;var amount=0, vt=String(w.valueType||w.fundingType||'');if(w.fixedMonths&&w.fixedMonths[m]!=null&&String(w.fixedMonths[m]).trim()!=='') amount+=n(w.fixedMonths[m]);else {var isAmt=(vt.indexOf('amount')!==-1||vt.indexOf('סכום')!==-1||(!w.valueType&&!w.fundingType&&w.totalPeriodAmount));if(isAmt&&n(w.totalPeriodAmount)>0){amount+=n(w.totalPeriodAmount)/monthCount(w.startMonth||w.startDate||d.startDate||d.startMonth,w.endMonth||w.endDate||d.endDate||d.endMonth);}else{var p=(w.monthlyPct&&w.monthlyPct[m]!=null&&String(w.monthlyPct[m]).trim()!=='')?n(w.monthlyPct[m]):n(w.value);amount+=monthlyCost*p/100;}}if(w.replaces){amount+=monthlyCost*n(w.replacesPct||w.replacementPct)/100;}(w.extraReplaces||[]).forEach(function(r){var st=ym(r.startMonth||r.replaceStartMonth||w.startMonth), en=ym(r.endMonth||r.replaceEndMonth||w.endMonth);if(st&&m<st)return;if(en&&m>en)return;amount+=monthlyCost*n(r.pct||r.percent||r.value)/100;});return amount;}
   function usedFor(name,m,monthlyCost){var total=0, nn=norm(name);donors().forEach(function(d){(d.workers||[]).forEach(function(w){if(norm(w&&w.name)===nn)total+=rowAmount(w,d,m,monthlyCost);});});return total;}
-  function setVersion(){try{var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1483CL');}catch(e){}}
+  function setVersion(){try{var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1484CL');}catch(e){}}
 
   function cellMoney(v, cls){return '<td class="v929-num '+(cls||'')+'">'+money(v)+'</td>';}
   function detailRow(key,label,values,annual,kind){
@@ -24123,7 +24134,7 @@ p.assignments.push(a);return p;}
 
 <script id="v1413CL-wdw-management-groups-and-tabs-fix">
 (function(){
-  var VERSION='Gisha_Ops v1483CL';
+  var VERSION='Gisha_Ops v1484CL';
   var PANELS=['org','donor','worker','monthlycost','input','reports','monthlypct','positions','splitcost'];
   var TITLES={active:'פעילים',pending:'ממתינים',ended:'הסתיימו',inactive:'לא פעילים'};
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -24140,7 +24151,7 @@ p.assignments.push(a);return p;}
     var end=ym(d&&d.endDate); if(end && end < thisMonth()) return 'ended';
     return 'active';
   }
-  function setVersion(){try{var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1483CL');}catch(e){}}
+  function setVersion(){try{var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1484CL');}catch(e){}}
   function setPanelButtons(active){
     PANELS.forEach(function(p){
       var b=document.getElementById('wdw-btn-'+p); if(!b)return;
@@ -24250,12 +24261,12 @@ p.assignments.push(a);return p;}
 (function(){
   'use strict';
 
-  var VERSION='Gisha_Ops v1483CL';
+  var VERSION='Gisha_Ops v1484CL';
 
   function setVersion(){
     try{
       var t=document.querySelector('.topbar-title'); if(t)t.textContent=VERSION;
-      document.title=document.title.replace(/v\d+(CH|CL)/,'v1483CL');
+      document.title=document.title.replace(/v\d+(CH|CL)/,'v1484CL');
     }catch(e){}
   }
   function S0(){return window.S || {};}
@@ -24463,7 +24474,7 @@ p.assignments.push(a);return p;}
 <script id="v1413CL-lana-ended-worker-active-month-cost-fix">
 (function(){
   'use strict';
-  var VERSION='Gisha_Ops v1483CL';
+  var VERSION='Gisha_Ops v1484CL';
   function S0(){return window.S || (typeof S!=='undefined'?S:null) || {};}
   function n(v){var x=parseFloat(String(v==null?'':v).replace(/,/g,'').replace('%','').replace('—','').trim());return isFinite(x)?x:0;}
   function norm(s){return String(s||'').trim().replace(/\s+/g,' ');}
@@ -24578,7 +24589,7 @@ p.assignments.push(a);return p;}
     window.v486RenderMonthlyPct=function(){var r=oldRender.apply(this,arguments);patchLater();return r;};
     window.v590RenderMonthlyPct=window.v486RenderMonthlyPct;window.v485RenderMonthlyPct=window.v486RenderMonthlyPct;window.v484RenderMonthlyPct=window.v486RenderMonthlyPct;
   }
-  function setV(){try{var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1483CL');}catch(e){}}
+  function setV(){try{var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1484CL');}catch(e){}}
   document.addEventListener('click',function(e){if(e.target&&e.target.closest&&e.target.closest('#wdw-btn-monthlypct,#wdw-monthlypct'))patchLater();},true);
   document.addEventListener('change',function(e){if(e.target&&e.target.closest&&e.target.closest('#wdw-monthlypct'))patchLater();},true);
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setV();patchLater();});else{setV();patchLater();}
@@ -24695,11 +24706,11 @@ p.assignments.push(a);return p;}
 <script id="v1413CL-annual-dropdown-only">
 (function(){
   'use strict';
-  var VERSION='Gisha_Ops v1483CL';
+  var VERSION='Gisha_Ops v1484CL';
 
   function setV(){
     try{
-      document.title=document.title.replace(/v\d+(CH|CL)/,'v1483CL');
+      document.title=document.title.replace(/v\d+(CH|CL)/,'v1484CL');
       var t=document.querySelector('.topbar-title');
       if(t) t.textContent=VERSION;
     }catch(e){}
@@ -24795,7 +24806,7 @@ p.assignments.push(a);return p;}
 <script id="v1413CL-year-dropdown-stability-final">
 (function(){
   'use strict';
-  var VERSION='Gisha_Ops v1483CL';
+  var VERSION='Gisha_Ops v1484CL';
   var MIN_YEAR=2026;
   function MAX_YEAR(){ return Math.max(2031, (new Date().getFullYear()+5), (window.v1478LastYear?window.v1478LastYear():0)); }
   function S0(){ try{ if(typeof S!=='undefined' && S) return S; }catch(e){} return window.S || {}; }
@@ -24806,7 +24817,7 @@ p.assignments.push(a);return p;}
   function keyFor(y){ return 'rw_gisha_data_'+String(y||((S0()||{}).year)||MIN_YEAR); }
 
   function setVersion(){
-    try{ document.title=(document.title||VERSION+' | גישה').replace(/v\d+(CH|CL)/,'v1483CL'); }catch(e){}
+    try{ document.title=(document.title||VERSION+' | גישה').replace(/v\d+(CH|CL)/,'v1484CL'); }catch(e){}
     try{ var t=document.querySelector('.topbar-title'); if(t) t.textContent=VERSION; }catch(e){}
   }
 
@@ -24863,7 +24874,7 @@ p.assignments.push(a);return p;}
   }
   function skeletonFrom(cur,y){
     var next={};
-    next.version='v1483CL';
+    next.version='v1484CL';
     next.currentUser=cur.currentUser||'';
     next.currentUserLevel=cur.currentUserLevel||'';
     next.workers=clone(cur.workers||[]);
@@ -26128,7 +26139,7 @@ p.assignments.push(a);return p;}
     // הקיימת בקובץ (מקור אחד ויחיד לשנת התצוגה של WDW), ולא ב-S.year ישירות.
     var year = (typeof window.wdwCurrentViewYear === 'function') ? window.wdwCurrentViewYear() : ((window.S && window.S.year) || new Date().getFullYear());
     var ws = (window.S && window.S.workers) || [];
-    var manualWorkers = ws.filter(function(w){ return w && w.name && window.__v1443ManualCostValue && window.__v1443ManualCostValue(w, year) != null; });
+    var manualWorkers = ws.filter(function(w){ return w && w.name && window.__v1443ManualCostValue && window.__v1443ManualCostValue(w, year) != null && window.__v1484BadgeOk(w, year); });
     if(!manualWorkers.length) return;
     var root = document.getElementById('tab-wdw') || document.body;
     if(!root) return;
@@ -26147,10 +26158,10 @@ p.assignments.push(a);return p;}
         // שכבר קיימת בפועל בקוד הרינדור עצמו, כתא-אח נפרד) - לא מוסיפים תגית נוספת,
         // כדי שלא תופיע כפולה.
         var parentText = el.parentElement ? el.parentElement.textContent : '';
-        if(parentText.indexOf('עלות ידנית') !== -1) return;
+        if(parentText.indexOf('ידני') !== -1) return;
         var badge = document.createElement('span');
         badge.className = 'v1420-manual-badge';
-        badge.textContent = 'עלות ידנית';
+        badge.textContent = 'ידני';
         badge.title = 'עלות מעביד חודשית ידנית: '+val+' ₪';
         badge.style.cssText = 'display:inline-block;margin-inline-start:6px;background:#eeedfe;color:#3c3489;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;white-space:nowrap;vertical-align:middle';
         el.appendChild(badge);
@@ -26844,7 +26855,7 @@ async function v1438HandleLinksFile(inp){
 <script id="v1475CL-employment-terms-cost-ledger">
 (function(){
   'use strict';
-  var VERSION='Gisha_Ops v1483CL';
+  var VERSION='Gisha_Ops v1484CL';
   var BEGIN='1900-01';
   function S0(){return window.S||(typeof S!=='undefined'?S:null)||{};}
   function n(v){var x=parseFloat(String(v==null?'':v).replace(/,/g,''));return isFinite(x)?x:0;}
@@ -27378,6 +27389,16 @@ async function v1438HandleLinksFile(inp){
     var from=ys.length?Math.max.apply(null,ys)+1:new Date().getFullYear()-2, to=lastYear();
     for(var y=from;y<=to;y++){ var o=document.createElement('option'); o.value=y; o.textContent=y; sel.appendChild(o); }
   }
+  function setWorkingYear(){
+    var ys=document.getElementById('expensesYearSel'); if(!ys) return;
+    ensureOpts(ys);
+    var wy=String((window.S&&window.S.year)||new Date().getFullYear());
+    if(ys.value!==wy && Array.from(ys.options).some(function(o){return o.value===wy;})) ys.value=wy;
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target&&e.target.closest&&e.target.closest('.tab[data-main="expenses"]');
+    if(t){ try{ setWorkingYear(); }catch(err){} }
+  },true);
   function sync(){
     var ys=document.getElementById('expensesYearSel'), fl=document.getElementById('recExpFilterYear');
     ensureOpts(ys); ensureOpts(fl);
@@ -27391,6 +27412,7 @@ async function v1438HandleLinksFile(inp){
   if(typeof orig==='function'){
     window.renderExpensesMainTable=function(){
       try{ v1483Cleanup(); }catch(e){}
+      try{ if(!window.__v1484YS){ window.__v1484YS=1; setWorkingYear(); } }catch(e){}
       var r=orig.apply(this,arguments);
       try{ sync(); }catch(e){}
       return r;
@@ -27413,17 +27435,142 @@ async function v1438HandleLinksFile(inp){
 <script id="v1479CL-year-switch">
 (function(){
   'use strict';
-  var IDS={'v486-monthlypct-year':'v486RenderMonthlyPct','v486-monthlypct-mode':'v486RenderMonthlyPct'};
-  var timers={};
-  document.addEventListener('change',function(e){
+  /* v1484CL: מאזין בשלב ה-capture של window, כך שהוא רץ לפני כל מאזין אחר (כולל זה שעוצר את האירוע של בורר השנים),
+     ומאפס את מנגנון ההשהיה לפני הרינדור כדי שהבקשה לא תידחה. */
+  var IDS={'v486-monthlypct-year':1,'v486-monthlypct-mode':1};
+  var timer=null;
+  function fire(id,val){
+    try{
+      var sel=document.getElementById(id); if(sel&&sel.value!==val) sel.value=val;
+      if(typeof window.__v1484ResetDebounce==='function') window.__v1484ResetDebounce();
+      if(typeof window.v486RenderMonthlyPct==='function') window.v486RenderMonthlyPct();
+    }catch(err){}
+  }
+  window.addEventListener('change',function(e){
     var t=e.target; if(!t||!t.id||!IDS[t.id]) return;
-    var fn=IDS[t.id], val=t.value, id=t.id;
-    clearTimeout(timers[fn]);
-    timers[fn]=setTimeout(function(){
-      var sel=document.getElementById(id);
-      try{ if(sel&&sel.value!==val) sel.value=val; if(typeof window[fn]==='function') window[fn](); }catch(err){}
-    },400);
+    var id=t.id, val=t.value;
+    clearTimeout(timer);
+    timer=setTimeout(function(){ fire(id,val); },120);
   },true);
+})();
+</script>
+<script id="v1484CL-edit-worker-full">
+(function(){
+  'use strict';
+  /* v1484CL: חלון "עריכת עובד" הוא המקום היחיד להגדרות העובד. נוספים בו: תגי מצב, תפקיד, תאריך סיום,
+     "מחליף את" (ומי החליף אותו). שום חישוב לא משתנה - אותם שדות נתונים בדיוק (role, endMonth, active,
+     replacesWorker, replaceFrom) שמסך הקליטה הקודם כתב. */
+  var IN='width:100%;padding:7px 10px;border:1px solid #ddd;border-radius:6px;font-size:13px;box-sizing:border-box;background:#fff;';
+  var LB='font-size:12px;color:#666;display:block;margin-bottom:4px;';
+  function S0(){ return window.S||{}; }
+  function g(id){ return document.getElementById(id); }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function mm(v){ var p=String(v||'').split('-'); return p.length===2?(p[1]+'/'+p[0]):''; }
+  function curWorker(){ var i=parseInt((g('editWorkerIdx')||{}).value,10); return (S0().workers||[])[i]||null; }
+  function badge(txt,bg,fg){ return '<span style="background:'+bg+';color:'+fg+';border-radius:10px;padding:2px 10px;font-size:11px">'+esc(txt)+'</span>'; }
+  function refreshStrip(){
+    var el=g('v1484-strip'); var w=curWorker(); if(!el||!w) return;
+    var h='';
+    var prop=g('editWorkerCostProportional');
+    if(prop&&prop.checked) h+=badge('יחסי','#e6f1fb','#0c447c');
+    var map=window.__v1443ManualCostMap?window.__v1443ManualCostMap(w):{};
+    var ys=Object.keys(map).filter(function(y){return map[y]>0;}).sort();
+    var typed=parseFloat((g('editWorkerManualCost')||{}).value), ty=(g('editWorkerManualCostYear')||{}).value;
+    if(typed>0&&ty&&ys.indexOf(String(ty))===-1) ys.push(String(ty));
+    if(ys.length) h+=badge('ידני '+ys.join(', '),'#eeedfe','#3c3489');
+    var rs=g('v1484-replSel');
+    if(rs&&rs.value) h+=badge('מחליף את '+rs.value,'#faeeda','#633806');
+    var by=(S0().workers||[]).filter(function(x){return x&&x!==w&&x.replacesWorker===w.name;}).map(function(x){return x.name;});
+    if(by.length) h+=badge('הוחלף על ידי '+by.join(', '),'#f1efe8','#444441');
+    el.innerHTML=h||'<span style="color:#999;font-size:11px">אין הגדרות מיוחדות: משרה קיימת, חישוב רגיל</span>';
+  }
+  function replOptions(w){
+    var all=(S0().workers||[]).filter(function(x){return x&&x!==w&&x.name;});
+    var same=w.role?all.filter(function(x){return x.role===w.role;}):[];
+    var list=same.length?same:all;
+    var h='<option value="">— אינו מחליף —</option>';
+    list.forEach(function(x){ h+='<option value="'+esc(x.name)+'"'+(w.replacesWorker===x.name?' selected':'')+'>'+esc(x.name)+(x.endMonth?' (סיים '+mm(x.endMonth)+')':'')+'</option>'; });
+    if(w.replacesWorker && !list.some(function(x){return x.name===w.replacesWorker;})) h+='<option value="'+esc(w.replacesWorker)+'" selected>'+esc(w.replacesWorker)+'</option>';
+    return h;
+  }
+  function build(w){
+    var modal=g('editWorkerModal'); if(!modal) return;
+    var box=modal.querySelector('.mo-box'); if(!box) return;
+    ['v1484-strip','v1484-roleend','v1484-repl','v1484-err'].forEach(function(id){ var o=g(id); if(o&&o.parentNode) o.parentNode.removeChild(o); });
+    var title=box.querySelector('h3');
+    var strip=document.createElement('div'); strip.id='v1484-strip'; strip.style.cssText='display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 12px;';
+    if(title&&title.nextSibling) box.insertBefore(strip,title.nextSibling); else box.insertBefore(strip,box.firstChild);
+    var roles=S0().roles||[];
+    var ro='<option value="">בחר תפקיד</option>'+roles.map(function(r){return '<option value="'+esc(r)+'"'+(w.role===r?' selected':'')+'>'+esc(r)+'</option>';}).join('');
+    if(w.role&&roles.indexOf(w.role)===-1) ro+='<option value="'+esc(w.role)+'" selected>'+esc(w.role)+'</option>';
+    var re=document.createElement('div'); re.id='v1484-roleend'; re.style.cssText='display:flex;gap:10px;margin-bottom:12px;';
+    re.innerHTML='<div style="flex:1"><label style="'+LB+'">תפקיד:</label><select id="v1484-role" style="'+IN+'">'+ro+'</select></div>'
+      +'<div style="flex:1"><label style="'+LB+'">תאריך סיום עבודה (רשות):</label><input id="v1484-end" type="month" value="'+esc(w.endMonth||'')+'" style="'+IN+'"/></div>';
+    var startInp=g('editWorkerStartMonth'); var startBlock=startInp?startInp.parentNode:null;
+    if(startBlock&&startBlock.parentNode) startBlock.parentNode.insertBefore(re,startBlock.nextSibling); else box.insertBefore(re,box.lastElementChild);
+    var rp=document.createElement('div'); rp.id='v1484-repl'; rp.style.cssText='margin-bottom:12px;border-top:1px solid #eee;padding-top:12px;';
+    rp.innerHTML='<label style="'+LB+'">החלפה:</label>'
+      +'<div style="display:flex;gap:10px;align-items:flex-end"><div style="flex:2"><label style="font-size:11px;color:#888;display:block;margin-bottom:3px">מחליף את:</label><select id="v1484-replSel" style="'+IN+'">'+replOptions(w)+'</select></div>'
+      +'<div style="flex:1"><label style="font-size:11px;color:#888;display:block;margin-bottom:3px">מחודש:</label><input id="v1484-replFrom" type="month" value="'+esc(w.replaceFrom||w.startMonth||'')+'" style="'+IN+'"/></div></div>'
+      +'<div id="v1484-replBy" style="font-size:11px;color:#444;margin-top:6px"></div>'
+      +'<div style="font-size:10px;color:#999;margin-top:4px">בחירת עובד מחליפה מחייבת עלות מעביד חודשית ידנית לשנת ההתחלה (בתיבה הסגולה למטה).</div>';
+    var radioBlock=g('editWorkerCostAnnual')?g('editWorkerCostAnnual').closest('div'):null;
+    if(radioBlock&&radioBlock.parentNode) radioBlock.parentNode.insertBefore(rp,radioBlock.nextSibling); else box.insertBefore(rp,box.lastElementChild);
+    var by=(S0().workers||[]).filter(function(x){return x&&x!==w&&x.replacesWorker===w.name;});
+    var byEl=g('v1484-replBy'); if(byEl) byEl.textContent=by.length?('הוחלף על ידי: '+by.map(function(x){return x.name+(x.replaceFrom?' (מ-'+mm(x.replaceFrom)+')':'');}).join(', ')):'';
+    var err=document.createElement('div'); err.id='v1484-err'; err.style.cssText='color:#b42318;font-size:12px;min-height:14px;margin-top:8px';
+    var btns=box.lastElementChild; if(btns) box.insertBefore(err,btns); else box.appendChild(err);
+    ['editWorkerCostAnnual','editWorkerCostProportional','v1484-replSel','editWorkerManualCost','editWorkerManualCostYear'].forEach(function(id){ var o=g(id); if(o){ o.addEventListener('change',refreshStrip); o.addEventListener('input',refreshStrip);} });
+    var rsel=g('v1484-replSel'); if(rsel) rsel.addEventListener('change',function(){ var f=g('v1484-replFrom'); if(f&&!f.value){ var ww=curWorker(); f.value=(ww&&ww.startMonth)||''; } });
+    refreshStrip();
+  }
+  var prevOpen=window.openEditWorker;
+  window.openEditWorker=function(i){
+    try{ ensureSaveWrap(); }catch(e){}
+    var r=typeof prevOpen==='function'?prevOpen.apply(this,arguments):undefined;
+    try{ var w=(S0().workers||[])[i]; if(w) build(w); }catch(e){ console.warn('v1484 edit',e); }
+    return r;
+  };
+  function ensureSaveWrap(){
+    var prevSave=window.saveEditWorker;
+    if(prevSave&&prevSave.__v1484) return;
+    var wrapped=function(){
+    var i=parseInt((g('editWorkerIdx')||{}).value,10); var s=S0(); var w=(s.workers||[])[i];
+    if(!w||!g('v1484-role')) return typeof prevSave==='function'?prevSave.apply(this,arguments):undefined;
+    var err=g('v1484-err'); if(err) err.textContent='';
+    var oldName=w.name, newName=((g('editWorkerName')||{}).value||'').trim();
+    var start=(g('editWorkerStartMonth')||{}).value||'', end=(g('v1484-end')||{}).value||'';
+    var repl=(g('v1484-replSel')||{}).value||'', replFrom=(g('v1484-replFrom')||{}).value||start;
+    if(end&&start&&end<start){ if(err) err.textContent='תאריך הסיום קודם לתאריך ההתחלה.'; return; }
+    if(repl){
+      if(repl===newName){ if(err) err.textContent='עובד לא יכול להחליף את עצמו.'; return; }
+      var sy=parseInt((start||replFrom||'').slice(0,4),10);
+      var map=window.__v1443ManualCostMap?window.__v1443ManualCostMap(w):{};
+      var typed=parseFloat((g('editWorkerManualCost')||{}).value), ty=parseInt((g('editWorkerManualCostYear')||{}).value,10);
+      var ok=(ty===sy)?(typed>0):(map[sy]>0);
+      if(sy&&!ok){ if(err) err.textContent='מחליף את: יש להזין עלות מעביד חודשית ידנית לשנת ההתחלה ('+sy+'), בתיבה הסגולה.'; return; }
+    }
+    var role=(g('v1484-role')||{}).value||'';
+    var r=typeof prevSave==='function'?prevSave.apply(this,arguments):undefined;
+    try{
+      var w2=(s.workers||[])[i]; if(w2){
+        if(role!==(w2.role||'')){ if(role) w2.role=role; else delete w2.role; }
+        if(end!==(w2.endMonth||'')){ w2.endMonth=end||null; w2.active=!end; }
+        if(repl){ w2.replacesWorker=repl; w2.replaceFrom=replFrom||w2.startMonth||null; }
+        else { delete w2.replacesWorker; delete w2.replaceFrom; }
+        if(oldName!==newName){ (s.workers||[]).forEach(function(x){ if(x&&x.replacesWorker===oldName) x.replacesWorker=newName; }); }
+      }
+      ['renderWorkerList','renderHolWorkers','renderTable'].forEach(function(fn){ try{ if(typeof window[fn]==='function') window[fn](); }catch(e){} });
+      try{ if(typeof window.saveLocally==='function') window.saveLocally(); }catch(e){}
+      try{ if(typeof window.saveData==='function') window.saveData(); }catch(e){}
+    }catch(e){ console.warn('v1484 save',e); }
+    return r;
+    };
+    wrapped.__v1484=true;
+    window.saveEditWorker=wrapped;
+  }
+  ensureSaveWrap();
+  [0,300,1000,2500].forEach(function(t){ setTimeout(ensureSaveWrap,t); });
 })();
 </script>
 </body>
@@ -27431,9 +27578,9 @@ async function v1438HandleLinksFile(inp){
 </html>
 <script id="v1413CL-final-balance-override">
 (function(){
-var VERSION='Gisha_Ops v1483CL';
+var VERSION='Gisha_Ops v1484CL';
 function n(v){var x=parseFloat(String(v==null?'':v).replace(/,/g,''));return isFinite(x)?x:0;}
-function setV(){var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1483CL');}
+function setV(){var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1484CL');}
 function d(){var S=window.S||{},id=window.WDW_EDIT_DONOR_ID;return (S.wdw&&S.wdw.donors||[]).find(x=>String(x.id)===String(id));}
 function budget(x){return n(x&&(x.totalBudget||x.budget||x.totalAmount||x.totalPeriodAmount));}
 function pfxsBefore(p){var a=[],s={};[...document.querySelectorAll('#wdw-input .v710-month-cell[data-pfx]')].some(c=>{var q=c.getAttribute('data-pfx');if(q===p)return true;if(q&&!s[q]){s[q]=1;a.push(q)}return false});return a;}
@@ -27451,9 +27598,9 @@ setV();
 
 <script id="v1413CL-v780-manual-free-balance-fix">
 (function(){
-var VERSION='Gisha_Ops v1483CL';
+var VERSION='Gisha_Ops v1484CL';
 function n(v){var x=parseFloat(String(v==null?'':v).replace(/,/g,''));return isFinite(x)?x:0;}
-function setV(){var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1483CL');}
+function setV(){var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1484CL');}
 function nextM(m){m=String(m||'').slice(0,7);if(!/^\d{4}-\d{2}$/.test(m))return'';var y=+m.slice(0,4),mo=+m.slice(5,7)+1;if(mo>12){mo=1;y++}return y+'-'+String(mo).padStart(2,'0')}
 function months(a,b){var out=[],c=String(a||'').slice(0,7),e=String(b||'').slice(0,7),g=0;if(!c||!e)return out;while(c<=e&&g++<80){out.push(c);c=nextM(c)}return out}
 function by(id){return document.getElementById(id)}
@@ -27485,9 +27632,9 @@ setV();
 
 <script id="v1413CL-v780-no-date-override-calc-fix">
 (function(){
-var VERSION='Gisha_Ops v1483CL';
+var VERSION='Gisha_Ops v1484CL';
 function n(v){var x=parseFloat(String(v==null?'':v).replace(/,/g,''));return isFinite(x)?x:0;}
-function setV(){var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1483CL');}
+function setV(){var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1484CL');}
 function nextM(m){m=String(m||'').slice(0,7);if(!/^\d{4}-\d{2}$/.test(m))return'';var y=+m.slice(0,4),mo=+m.slice(5,7)+1;if(mo>12){mo=1;y++}return y+'-'+String(mo).padStart(2,'0')}
 function months(a,b){var out=[],c=String(a||'').slice(0,7),e=String(b||'').slice(0,7),g=0;if(!c||!e)return out;while(c<=e&&g++<80){out.push(c);c=nextM(c)}return out}
 function by(id){return document.getElementById(id)}
@@ -27513,7 +27660,7 @@ setV();
 <script id="v1413CL-monthly-cost-display-only-active-months">
 (function(){
   'use strict';
-  var VERSION='Gisha_Ops v1483CL';
+  var VERSION='Gisha_Ops v1484CL';
   window.v929MonthlyCostOpen = window.v929MonthlyCostOpen || {};
   function S0(){return window.S || (typeof S!=='undefined'?S:null) || {};}
   function n(v){var x=parseFloat(String(v==null?'':v).replace(/,/g,''));return isFinite(x)?x:0;}
@@ -27580,7 +27727,7 @@ setV();
     });
     return out;
   };
-  function setVersion(){try{var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1483CL');}catch(e){}}
+  function setVersion(){try{var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1484CL');}catch(e){}}
   function td(v,cls){return '<td class="v929-num '+(cls||'')+'">'+v+'</td>';}
   function detailRow(key,label,values,annual,kind){var html='<tr class="v929-detail-row" data-detail="'+esc(key)+'" style="display:'+(window.v929MonthlyCostOpen[key]?'table-row':'none')+'"><td></td><td class="v929-label">'+esc(label)+'</td>';values.forEach(function(v){html+=td(v,kind||'');});html+='<td class="v929-num v929-annual '+(kind||'')+'">'+annual+'</td></tr>';return html;}
   window.v929ToggleCostWorker=function(key){window.v929MonthlyCostOpen[key]=!window.v929MonthlyCostOpen[key];var open=!!window.v929MonthlyCostOpen[key];document.querySelectorAll('[data-detail="'+CSS.escape(key)+'"]').forEach(function(tr){tr.style.display=open?'table-row':'none';});var ar=document.querySelector('[data-arrow="'+CSS.escape(key)+'"]');if(ar)ar.textContent=open?'▾':'◂';var row=document.querySelector('[data-main="'+CSS.escape(key)+'"]');if(row)row.classList.toggle('open',open);};
@@ -27600,7 +27747,7 @@ setV();
       _mw=(window.S&&window.S.workers||[]).find(function(x){return x&&x.name===name;}),
       // v1413CL: עלות מעביד חודשית ידנית - עוקפת את החישוב שמעליה, אם קיימת.
       monthly=(_mw&&_mw.manualMonthlyCost>0)?_mw.manualMonthlyCost:monthly,
-      manualBadge=(_mw&&_mw.manualMonthlyCost>0)?' <span style="background:#eeedfe;color:#3c3489;font-size:10px;padding:2px 8px;border-radius:10px" title="עלות מעביד חודשית ידנית">עלות ידנית</span>':'',
+      manualBadge=(_mw&&_mw.manualMonthlyCost>0&&window.__v1484BadgeOk(_mw))?' <span style="background:#eeedfe;color:#3c3489;font-size:10px;padding:2px 8px;border-radius:10px" title="עלות מעביד חודשית ידנית">ידני</span>':'',
       mAt=function(m){return window.__v1447CM?window.__v1447CM(name,m,monthly):monthly;}, used=months.map(function(m,i){return active[i]?usedFor(name,m,mAt(m)):0;}), totalUsed=used.reduce(function(a,b){return a+b;},0), activeCost=active.reduce(function(s,a,i){return s+(a?mAt(months[i]):0);},0), remaining=used.map(function(u,i){return active[i]?mAt(months[i])-u:null;}), periodRemaining=activeCost-totalUsed;
       html+='<tr class="v929-main-row '+(window.v929MonthlyCostOpen[key]?'open':'')+'" data-main="'+esc(key)+'" onclick="v929ToggleCostWorker(\''+esc(key)+'\')"><td class="v929-worker"><span data-arrow="'+esc(key)+'" class="v929-arrow">'+(window.v929MonthlyCostOpen[key]?'▾':'◂')+'</span><b>'+esc(name)+'</b>'+manualBadge+'<small>'+money(activeCost)+' לתקופה</small></td><td class="v929-main-label">נשאר לניצול</td>';
       remaining.forEach(function(r){html+=r==null?td('—','muted'):td(moneySigned(r),'v929-remain '+(r<0?'over':''));});html+='<td class="v929-num v929-annual v929-remain '+(periodRemaining<0?'over':'')+'">'+moneySigned(periodRemaining)+'</td></tr>';
@@ -27623,13 +27770,13 @@ setV();
 <script id="v1413CL-calc-monthly-button-fix">
 (function(){
   'use strict';
-  var VERSION='Gisha_Ops v1483CL';
+  var VERSION='Gisha_Ops v1484CL';
   function n(v){var x=parseFloat(String(v==null?'':v).replace(/,/g,''));return isFinite(x)?x:0;}
   function by(id){return document.getElementById(id);}
   function ym(v){var m=String(v||'').match(/^(\d{4})-(\d{2})/);return m?m[1]+'-'+m[2]:'';}
   function nextM(m){m=ym(m);if(!m)return'';var y=+m.slice(0,4),mo=+m.slice(5,7)+1;if(mo>12){mo=1;y++}return y+'-'+String(mo).padStart(2,'0');}
   function months(a,b){var out=[],c=ym(a),e=ym(b),g=0;if(!c||!e)return out;while(c<=e&&g++<120){out.push(c);c=nextM(c)}return out;}
-  function setV(){try{var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1483CL');}catch(e){}}
+  function setV(){try{var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1484CL');}catch(e){}}
   function findPosition(posid){var S=window.S||{}, found=null;((S.wdw&&S.wdw.donors)||[]).forEach(function(d){(d.fundedPositions||[]).forEach(function(p){if(String(p.positionId)===String(posid))found=p;});});return found;}
   function readApproved(posid,p){var ft=(by('v780-pos-ft-'+posid)||{}).value||(p&&p.fundingType)||'amount';var val=n((by('v780-pos-val-'+posid)||{}).value||(ft==='amount'?(p&&p.approvedAmount):(p&&p.approvedPct)));return {ft:ft,val:val};}
   window.v780AutoRedistribute=function(posid,workerIdx,changedMonth){
@@ -27768,11 +27915,11 @@ setV();
 </style>
 <script id="v1413CL-budget-employer-costs">
 (function(){
-  var VERSION='Gisha_Ops v1483CL';
+  var VERSION='Gisha_Ops v1484CL';
   var BUDGET_COSTS={"תניה":346430.16,"דווה":310828.32,"אדם":107663.54,"סתיו":251870.94,"מעיין":98476.53,"אודיה":106400.0,"נעה":215994.36,"שי":222861.24,"ליטל":186240.28,"אסנת":296399.16,"סיגי":210502.86,"מוחמד":191387.48,"שאדי":228353.28,"סועאד":226889.76,"ניהאיה":104400.0,"עלא":279649.26,"לנא":38465.14};
   function norm(s){return String(s||'').trim().replace(/\s+/g,' ');}
   function n(v){var x=parseFloat(String(v==null?'':v).replace(/,/g,''));return isFinite(x)?x:0;}
-  function setV(){try{var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1483CL');}catch(e){}}
+  function setV(){try{var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1484CL');}catch(e){}}
   var old=window.wdwGetEmployerCostByName;
   // v1413CL: פונקציית מילוי-קדימה - מוצא את השנה האחרונה שהוגדרה בפועל, עד ואינו כולל שנים מאוחרות ממנה
   function forwardFillByYear(name, year){
@@ -28011,7 +28158,7 @@ window.wdwExportMonthlyPctXlsxBothModes=function(monthSuffixForFilename){
 <script id="v1413CL-donor-year-filter-final">
 (function(){
   'use strict';
-  var VERSION='Gisha_Ops v1483CL';
+  var VERSION='Gisha_Ops v1484CL';
   function S0(){return window.S || (typeof S!=='undefined'?S:null) || {};}
   function ensure(){var s=S0(); if(!s.wdw)s.wdw={donors:[]}; if(!Array.isArray(s.wdw.donors))s.wdw.donors=[]; return s;}
   function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -28022,7 +28169,7 @@ window.wdwExportMonthlyPctXlsxBothModes=function(monthSuffixForFilename){
   function selectedYear(){var s=ensure(), vm=ym(s.wdw.viewMonth);return String(vm?parseInt(vm.slice(0,4),10):(s.year||new Date().getFullYear()));}
   function month(){return selectedYear()+'-01';}
   function donors(){return ensure().wdw.donors||[];}
-  function setVersion(){try{var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1483CL');}catch(e){}}
+  function setVersion(){try{var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1484CL');}catch(e){}}
   function statusKey(d){
     var s=String((d&&d.status)||'active').trim().toLowerCase();
     if(s==='לא פעיל'||s==='inactive')return 'inactive';
@@ -28186,7 +28333,7 @@ window.wdwExportMonthlyPctXlsxBothModes=function(monthSuffixForFilename){
 
 <script id="v1413CL-version-guard">
 (function(){
-  function setV1030(){try{document.title=document.title.replace(/v\d+(CH|CL)/,'v1483CL');var t=document.querySelector('.topbar-title');if(t)t.textContent='Gisha_Ops v1483CL';}catch(e){}}
+  function setV1030(){try{document.title=document.title.replace(/v\d+(CH|CL)/,'v1484CL');var t=document.querySelector('.topbar-title');if(t)t.textContent='Gisha_Ops v1484CL';}catch(e){}}
   document.addEventListener('DOMContentLoaded',setV1030);
   setTimeout(setV1030,0);
 })();
@@ -28196,7 +28343,7 @@ window.wdwExportMonthlyPctXlsxBothModes=function(monthSuffixForFilename){
 <script id="v1413CL-single-source-calculation-only">
 (function(){
   'use strict';
-  var VERSION='Gisha_Ops v1483CL';
+  var VERSION='Gisha_Ops v1484CL';
   function S0(){return window.S || (typeof S!=='undefined'?S:null) || {};}
   function n(v){var x=parseFloat(String(v==null?'':v).replace(/,/g,'').replace('%','').trim());return isFinite(x)?x:0;}
   function norm(s){return String(s||'').trim().replace(/\s+/g,' ');}
@@ -28239,7 +28386,7 @@ window.wdwExportMonthlyPctXlsxBothModes=function(monthSuffixForFilename){
     window.calcWorkerPct=function(row,m){var res={base:0,replacement:0,total:0};if(!row||!row.worker||!row.donor||!m)return res;var active=(typeof window.rowActive==='function')?window.rowActive(row.worker,row.donor,m):true;if(!active)return res;var repl=replacementPct(row.worker,m), total=rowTotalPct(row.worker,row.donor,m), base=Math.max(0,total-repl);res.base=round1(base);res.replacement=round1(repl);res.total=round1(total);return res;};
     if(window.wdwCH768){window.wdwCH768.rowAmount=function(w,d,m){return sourceAmount(w,d,m);};window.wdwCH768.rowPct=function(w,d,m){return rowTotalPct(w,d,m);};window.wdwCH768.monthlyAmount=monthlyAmount;window.wdwCH768.annualAmount=annualAmount;window.wdwCH768.monthlyPct=monthlyPct;window.wdwCH768.annualPct=annualPct;}
     window.wdwMoneyEngine772={monthlyAmount:monthlyAmount,monthlyPct:monthlyPct,annualAmount:annualAmount,annualPct:annualPct,monthlyCost:monthlyCost,annualCost:annualCost};
-    try{var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1483CL');}catch(e){}
+    try{var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1484CL');}catch(e){}
   }
   wire();
   document.addEventListener('DOMContentLoaded',wire);
@@ -28367,7 +28514,7 @@ window.wdwExportMonthlyPctXlsxBothModes=function(monthSuffixForFilename){
 <script id="v1413CL-org-dashboard-clean-redesign">
 (function(){
   'use strict';
-  var VERSION='Gisha_Ops v1483CL';
+  var VERSION='Gisha_Ops v1484CL';
   function S0(){
     try{ if(typeof S!=='undefined' && S && (S.wdw||S.workers)) return S; }catch(e){}
     try{ if(window.S && (window.S.wdw||window.S.workers)) return window.S; }catch(e){}
@@ -28406,7 +28553,7 @@ window.wdwExportMonthlyPctXlsxBothModes=function(monthSuffixForFilename){
   function attentionRow(label,sub,count,cls){return '<div class="org1110-row"><div><b>'+esc(label)+'</b><small>'+esc(sub)+'</small></div><span class="org1110-count '+cls+'">'+esc(count)+'</span></div>';}
   function miniLink(txt,fn){return '<button class="org1110-link" onclick="'+fn+'">'+esc(txt)+' ‹</button>';}
   function render(){
-    try{var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1483CL');}catch(e){}
+    try{var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1484CL');}catch(e){}
     var div=document.getElementById('wdw-org');if(!div)return;var m=month(), y=year(), yMonths=monthList(y), ds=donors();
     var active=ds.filter(function(d){return statusKey(d)==='active'&&inRange(d,m);});
     var pending=ds.filter(function(d){return statusKey(d)==='pending'&&inRange(d,m);});
@@ -28429,11 +28576,11 @@ window.wdwExportMonthlyPctXlsxBothModes=function(monthSuffixForFilename){
 <script id="v1413CL-two-year-dropdowns-final-fix">
 (function(){
   'use strict';
-  var VERSION='Gisha_Ops v1483CL';
+  var VERSION='Gisha_Ops v1484CL';
 
   function setVersion(){
     try{
-      document.title = (document.title||'Gisha_Ops v1483CL | גישה').replace(/v\d+(CH|CL)/,'v1483CL');
+      document.title = (document.title||'Gisha_Ops v1484CL | גישה').replace(/v\d+(CH|CL)/,'v1484CL');
       var t=document.querySelector('.topbar-title');
       if(t) t.textContent=VERSION;
     }catch(e){}
@@ -28588,7 +28735,7 @@ window.wdwExportMonthlyPctXlsxBothModes=function(monthSuffixForFilename){
 <script id="v1413CL-final-dropdown-and-syntax-fix">
 (function(){
   'use strict';
-  var VERSION='Gisha_Ops v1483CL';
+  var VERSION='Gisha_Ops v1484CL';
 
   function S0(){ try{ if(typeof S!=='undefined' && S) return S; }catch(e){} return window.S || {}; }
   function setS(obj){ try{ S=obj; }catch(e){} window.S=obj; }
@@ -28597,7 +28744,7 @@ window.wdwExportMonthlyPctXlsxBothModes=function(monthSuffixForFilename){
   function keyFor(y){ try{ if(typeof storeKey==='function') return storeKey(y); }catch(e){} return 'rw_gisha_data_'+y; }
 
   function setVersion(){
-    try{ document.title=(document.title||VERSION+' | גישה').replace(/v\d+(CH|CL)/,'v1483CL'); }catch(e){}
+    try{ document.title=(document.title||VERSION+' | גישה').replace(/v\d+(CH|CL)/,'v1484CL'); }catch(e){}
     try{ var t=document.querySelector('.topbar-title'); if(t) t.textContent=VERSION; }catch(e){}
   }
 
@@ -29630,6 +29777,7 @@ html.v1227-leave-scroll-lock,body.v1227-leave-scroll-lock{overflow:hidden!import
      לא סיים למדוד את הבנייה הקודמת לפני שהבאה מתחילה. שומרים שרק ריצה אחת בפועל תתבצע
      בכל חלון זמן קצר, בלי קשר לכמה פעמים התבקשה. */
   var lastRun=0;
+  window.__v1484ResetDebounce=function(){ lastRun=0; };
   function wrapOnce(){
     var current=window.v486RenderMonthlyPct;
     if(typeof current!=='function'||current.__v1252Debounced) return;
@@ -29640,9 +29788,14 @@ html.v1227-leave-scroll-lock,body.v1227-leave-scroll-lock{overflow:hidden!import
       // v1434CL: הדבאונס נועד למנוע בנייה כפולה ומהירה של טבלה שכבר מוצגת - לא אמור
       // לחסום את הריצה הראשונה שבאמת מציגה משהו. אם המיכל עדיין ריק, תמיד מריצים,
       // בלי קשר לזמן שעבר - זה בדיוק המצב שגרם לטבלה "להיעלם" אחרי רענון.
+      /* v1484CL: יש כמה שכבות עטיפה של ההשהיה הזו (נוצרות בזמנים שונים). שכבה פנימית שנקראת מתוך שכבה חיצונית
+         חסמה את הרינדור האמיתי באופן אקראי. עכשיו רק השכבה החיצונית ביותר מחליטה; פנימיות עוברות ישר. */
+      window.__v1484Depth=window.__v1484Depth||0;
+      if(window.__v1484Depth>0){ return current.apply(this,arguments); }
       if(alreadyHasContent && now-lastRun<300){ return; } // בקשה כפולה בתוך אותו חלון - מתעלמים
       lastRun=now;
-      return current.apply(this,arguments);
+      window.__v1484Depth++;
+      try{ return current.apply(this,arguments); } finally{ window.__v1484Depth--; }
     };
     wrapped.__v1252Debounced=true;
     window.v486RenderMonthlyPct=wrapped;
@@ -32796,7 +32949,7 @@ function open(){build();M.asg={};watchWorkers();refreshAll();}
 function hookSwitch(){
   if(typeof window.switchTab!=='function'||window.switchTab.__pm)return;
   var orig=window.switchTab;
-  window.switchTab=function(name){var r=orig.apply(this,arguments);if(name==='payrollmark'){try{open();}catch(e){console.warn('v1483CL',e);}}return r;};
+  window.switchTab=function(name){var r=orig.apply(this,arguments);if(name==='payrollmark'){try{open();}catch(e){console.warn('v1484CL',e);}}return r;};
   window.switchTab.__pm=true;
 }
 
@@ -32860,7 +33013,7 @@ function watchWorkers(){
 }
 function init(){build();hookSwitch();watchWorkers();}
 if($('tab-payrollmark'))init();else document.addEventListener('DOMContentLoaded',init);
-window.PayrollMark={open:function(){if(typeof window.switchTab==='function')window.switchTab('payrollmark');},_M:M,_v:'v1483CL'};
+window.PayrollMark={open:function(){if(typeof window.switchTab==='function')window.switchTab('payrollmark');},_M:M,_v:'v1484CL'};
 })();
 
 </script>
@@ -32992,7 +33145,7 @@ document.head.appendChild(st);
 ['input','change','click'].forEach(function(ev){document.addEventListener(ev,function(e){var t=e.target;if(t&&t.closest&&t.closest('.v780-pos-form'))soon(60);},true);});
 new MutationObserver(function(recs){if(BUSY)return;for(var i=0;i<recs.length;i++){var t=recs[i].target;if(!(t&&t.closest&&t.closest('.v1459-nl'))){soon(40);return;}}}).observe(document.body,{childList:true,subtree:true});
 soon(200);
-window.V1459LiveRemaining={refresh:refresh,_calc:function(name,m){CC={};var y=parseInt(m.slice(0,4),10);var mAt=monthlyFn(name,y)(m);var u=0;try{u=n(window.usedFor(name,m,mAt));}catch(e){}return {mAt:mAt,used:u,active:!!window.activeForName(name,m)};},_v:'v1483CL'};
+window.V1459LiveRemaining={refresh:refresh,_calc:function(name,m){CC={};var y=parseInt(m.slice(0,4),10);var mAt=monthlyFn(name,y)(m);var u=0;try{u=n(window.usedFor(name,m,mAt));}catch(e){}return {mAt:mAt,used:u,active:!!window.activeForName(name,m)};},_v:'v1484CL'};
 })();
 </script>
 
@@ -33092,12 +33245,12 @@ function init(){
   if(mainSal&&!mainSal.getAttribute('data-v1461')){
     mainSal.setAttribute('data-v1461','1');
     mainSal.addEventListener('click',function(){
-      setTimeout(function(){try{window.switchSalarySubTab('combined');}catch(e){console.warn('v1483CL',e);}},0);
+      setTimeout(function(){try{window.switchSalarySubTab('combined');}catch(e){console.warn('v1484CL',e);}},0);
     });
   }
 }
 if($('tab-timesheet'))init();else document.addEventListener('DOMContentLoaded',init);
-window.V1460Nav={go:go,_v:'v1483CL'};
+window.V1460Nav={go:go,_v:'v1484CL'};
 })();
 </script>
 
@@ -33607,7 +33760,7 @@ function render(){
 }
 function init(){css();build();}
 if($('tab-employercost'))init();else document.addEventListener('DOMContentLoaded',init);
-window.EmployerCost={_E:E,_model:model,_sheet:function(v){return buildSheet(model(),v||E.view);},_v:'v1483CL'};
+window.EmployerCost={_E:E,_model:model,_sheet:function(v){return buildSheet(model(),v||E.view);},_v:'v1484CL'};
 })();
 </script>
 
@@ -34088,8 +34241,6 @@ window.EmployerCost={_E:E,_model:model,_sheet:function(v){return buildSheet(mode
       +'<div style="display:flex;gap:12px"><div style="flex:1"><label style="'+LB+'">תפקיד</label><select id="v1467-role" style="'+IN+'">'+roleOpts+'</select></div>'
       +'<div style="flex:1"><label style="'+LB+'">חודש התחלה</label><input id="v1467-start" type="month" style="'+IN+'direction:ltr;"></div>'
       +'<div style="flex:1"><label style="'+LB+'">חודש סיום (רשות)</label><input id="v1467-end" type="month" style="'+IN+'direction:ltr;"></div></div>'
-      +'<label style="'+LB+'">מצב המשרה</label>'
-      +'<div id="v1467-opts"></div>'
       +'<div id="v1467-err" style="color:#b42318;font-size:13px;margin-top:10px;min-height:16px"></div>'
       +'<div style="margin-top:12px"><button id="v1467-ok" style="border:none;border-radius:8px;padding:10px 24px;font-size:15px;font-weight:600;cursor:pointer;background:#00897B;color:#fff;margin-left:8px">הוסף עובד</button>'
       +'<button id="v1467-cancel" style="border:1px solid #ccc;border-radius:8px;padding:10px 24px;font-size:15px;cursor:pointer;background:#fff;color:#333">ביטול</button></div></div>';
@@ -34100,7 +34251,7 @@ window.EmployerCost={_E:E,_model:model,_sheet:function(v){return buildSheet(mode
         +'<span style="width:18px;height:18px;border:2px solid #3c3489;border-radius:50%;flex:none;margin-top:2px;position:relative;display:inline-block">'+(sel?'<span style="position:absolute;inset:3px;background:#3c3489;border-radius:50%"></span>':'')+'</span>'
         +'<span style="flex:1">'+title+'<small style="display:block;color:#888;font-size:12px;margin-top:2px">'+sub+'</small>'+(sel?inner:'')+'</span></div>';
     }
-    function drawOpts(){
+    function drawOpts(){ return; /* v1484CL: מצב המשרה וההחלפה עברו לחלון עריכת עובד */
       var role=g('v1467-role').value,list=role?holdersOf(role,g('v1467-name').value.trim()):[];
       var keepRepl=g('v1467-repl')?g('v1467-repl').value:'',keepCost=g('v1467-cost')?g('v1467-cost').value:'';
       var inner='';
@@ -34131,7 +34282,7 @@ window.EmployerCost={_E:E,_model:model,_sheet:function(v){return buildSheet(mode
     function clr(){var e=g('v1467-err');if(e)e.textContent='';}
     g('v1467-name').oninput=clr;
     g('v1467-end').onchange=clr;
-    g('v1467-opts').addEventListener('input',clr);
+    if(g('v1467-opts'))g('v1467-opts').addEventListener('input',clr);
     g('v1467-cancel').onclick=close;
     g('v1467-ok').onclick=function(){
       var err=g('v1467-err');err.textContent='';
@@ -34159,6 +34310,7 @@ window.EmployerCost={_E:E,_model:model,_sheet:function(v){return buildSheet(mode
       try{if(typeof renderTable==='function')renderTable();}catch(e){}
       try{if(typeof saveLocally==='function')saveLocally();}catch(e){}
       close();
+      try{ var _ni=s.workers.length-1; setTimeout(function(){ if(typeof window.openEditWorker==='function') window.openEditWorker(_ni); },60); }catch(e){}
     };
     drawOpts();
     g('v1467-name').focus();
