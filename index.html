@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Gisha_Ops v1544CL | גישה</title>
+<title>Gisha_Ops v1545CL | גישה</title>
 <link href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;&lt;rect width='32' height='32' fill='%2300897B' rx='4'/&gt;&lt;text x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'&gt;ג&lt;/text&gt;&lt;/svg&gt;" rel="icon"/>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -400,7 +400,7 @@ window.wdwGoAnnual = function(){ window.WDW_VIEW_MODE = 'annual'; };
 <div class="topbar">
 <div class="topbar-right">
 <div class="topbar-logo">ג</div>
-<span class="topbar-title">Gisha_Ops v1544CL</span>
+<span class="topbar-title">Gisha_Ops v1545CL</span>
 </div>
 <div class="topbar-center">עמותת גישה — מערכת ניהול שעות ותרומות</div>
 <div class="topbar-left">
@@ -531,6 +531,7 @@ window.wdwGoAnnual = function(){ window.WDW_VIEW_MODE = 'annual'; };
       <div id="expensesSubTab2" onclick="switchExpensesSubTab(2)" style="padding:9px 18px;font-size:13px;font-weight:700;cursor:pointer;color:#94a3b8">תורמים</div>
       <div id="expensesSubTab3" onclick="switchExpensesSubTab(3)" style="padding:9px 18px;font-size:13px;font-weight:700;cursor:pointer;color:#94a3b8">שיוך</div>
       <div id="expensesSubTab4" onclick="switchExpensesSubTab(4)" style="padding:9px 18px;font-size:13px;font-weight:700;cursor:pointer;color:#94a3b8">עלות</div>
+      <div id="expensesSubTab7" onclick="switchExpensesSubTab(7)" style="padding:4px 18px 5px;font-size:13px;font-weight:700;cursor:pointer;color:#94a3b8;text-align:center;line-height:1.25">פרסום ותרגום<div style="font-size:11px;font-weight:500" dir="ltr">Publications &amp; Translations</div></div>
       <button id="expensesSubTab5" onclick="switchExpensesSubTab(5)" style="padding:8px 16px;font-size:12px;font-weight:700;cursor:pointer;background:#0c766b;color:#fff;border:none;border-radius:8px;margin-inline-start:14px">חותמת תורמים</button>
       <button id="expensesSubTab6" onclick="switchExpensesSubTab(6)" style="padding:8px 16px;font-size:12px;font-weight:700;cursor:pointer;background:#0c766b;color:#fff;border:none;border-radius:8px;margin-inline-start:8px">שיוך תורמים</button>
       <button id="expensesActionBtn" style="display:none;border:none;border-radius:8px;padding:7px 16px;font-size:12px;font-weight:700;cursor:pointer;background:#073f3d;color:#fff;margin-inline-start:14px"></button>
@@ -546,6 +547,10 @@ window.wdwGoAnnual = function(){ window.WDW_VIEW_MODE = 'annual'; };
 
   <div id="expensesSubContent2" style="display:none">
     <div id="expensesDonorsListWrap"></div>
+  </div>
+
+  <div id="expensesSubContent7" style="display:none">
+    <div id="pubTransWrap"></div>
   </div>
 
   <div id="expensesSubContent3" style="display:none">
@@ -1176,7 +1181,7 @@ window.onload=()=>{
 
   // טעינה לפי שנה נוכחית
   const initYear=S.year||2026;
-  /* v1544CL: הנתונים נקראים מגיטהאב בלבד (startApp). עותק הדפדפן אינו משמש כמקור. */
+  /* v1545CL: הנתונים נקראים מגיטהאב בלבד (startApp). עותק הדפדפן אינו משמש כמקור. */
   if(!S.year) S.year=initYear;
   buildJumps();
   startPresenceLoop();
@@ -3613,7 +3618,7 @@ function renderWDWWorkerCard(){
   card.innerHTML=html;
 }
 
-// ===== v1544CL: בלם נגד דריסת קובץ תקין בקובץ ריק/מצומצם =====
+// ===== v1545CL: בלם נגד דריסת קובץ תקין בקובץ ריק/מצומצם =====
 window.v1543Shrunk=function(r,l){
   try{
     if(!r||!l) return false;
@@ -3640,7 +3645,7 @@ window.v1543Check=async function(gj,url,token){
     else { var rr=await fetch(url,{cache:'no-store',headers:{'Authorization':'token '+token,'Accept':'application/vnd.github.v3.raw'}}); if(rr.ok) txt=await rr.text(); }
     if(!txt) return false;
     var remote=JSON.parse(txt);
-    if(window.v1543Shrunk(remote,S)){ console.warn('v1544CL: שמירה נחסמה - הנתונים המקומיים מצומצמים מהקובץ בגיטהאב. נטען הקובץ מגיטהאב.'); window.v1543Adopt((typeof window.v1514Clean==='function')?window.v1514Clean(remote):remote); return true; }
+    if(window.v1543Shrunk(remote,S)){ console.warn('v1545CL: שמירה נחסמה - הנתונים המקומיים מצומצמים מהקובץ בגיטהאב. נטען הקובץ מגיטהאב.'); window.v1543Adopt((typeof window.v1514Clean==='function')?window.v1514Clean(remote):remote); return true; }
   }catch(e){}
   return false;
 };
@@ -8239,7 +8244,7 @@ def run(wb_b64, writes_json, employer_costs_json='{}'):
     ver_sheets = [s for s in wb.sheetnames if s.strip() in ['תורמים','donors']]
     if ver_sheets:
         vs = wb[ver_sheets[0]]
-        vs.cell(1, 5).value = 'v1544CL'
+        vs.cell(1, 5).value = 'v1545CL'
 
     out = io.BytesIO()
     wb.save(out)
@@ -10793,8 +10798,8 @@ window.reactivateWorker=function(i){if(!S||!S.workers||!S.workers[i])return;var 
 
   function finalVersion(){
     try{
-      document.title=document.title.replace(/v\d+(CH|CL)/,'v1544CL');
-      var t=document.querySelector('.topbar-title'); if(t)t.textContent='Gisha_Ops v1544CL';
+      document.title=document.title.replace(/v\d+(CH|CL)/,'v1545CL');
+      var t=document.querySelector('.topbar-title'); if(t)t.textContent='Gisha_Ops v1545CL';
     }catch(e){}
   }
   document.addEventListener('DOMContentLoaded',function(){installMonthUiHook();setTimeout(transformMonthTables,0);setTimeout(finalVersion,0);});
@@ -10915,9 +10920,9 @@ window.wdwCheckEnded = function(){};
 <script id="v1413CL-dom-balance-calc-fix">
 (function(){
   'use strict';
-  var VERSION='Gisha_Ops v1544CL';
+  var VERSION='Gisha_Ops v1545CL';
   function n(v){var x=parseFloat(String(v==null?'':v).replace(/,/g,''));return isFinite(x)?x:0;}
-  function setVersion(){try{var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1544CL');}catch(e){}}
+  function setVersion(){try{var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1545CL');}catch(e){}}
   function donor(){var S=window.S||{}, id=window.WDW_EDIT_DONOR_ID;return (S.wdw&&S.wdw.donors||[]).find(function(d){return String(d.id)===String(id);})||null;}
   function donorBudget(d){return n(d&&(d.totalBudget||d.budget||d.totalAmount||d.totalPeriodAmount));}
   function pfxSeenBefore(current){
@@ -11079,11 +11084,11 @@ window.v780AutoRedistribute=function(posid,workerIdx,changedMonth){
 <script id="v1413CL-annual-dropdown-only">
 (function(){
   'use strict';
-  var VERSION='Gisha_Ops v1544CL';
+  var VERSION='Gisha_Ops v1545CL';
 
   function setV(){
     try{
-      document.title=document.title.replace(/v\d+(CH|CL)/,'v1544CL');
+      document.title=document.title.replace(/v\d+(CH|CL)/,'v1545CL');
       var t=document.querySelector('.topbar-title');
       if(t) t.textContent=VERSION;
     }catch(e){}
@@ -11180,7 +11185,7 @@ window.v780AutoRedistribute=function(posid,workerIdx,changedMonth){
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Gisha_Ops v1544CL | גישה</title>
+<title>Gisha_Ops v1545CL | גישה</title>
 <link href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;&lt;rect width='32' height='32' fill='%2300897B' rx='4'/&gt;&lt;text x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'&gt;ג&lt;/text&gt;&lt;/svg&gt;" rel="icon"/>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -11725,7 +11730,7 @@ async function initPyodide(){
 <div class="topbar">
 <div class="topbar-right">
 <div class="topbar-logo">ג</div>
-<span class="topbar-title">Gisha_Ops v1544CL</span>
+<span class="topbar-title">Gisha_Ops v1545CL</span>
 </div>
 <div class="topbar-center">עמותת גישה — מערכת ניהול שעות</div>
 <div class="topbar-left">
@@ -12154,7 +12159,7 @@ window.onload=()=>{
 
   // טעינה לפי שנה נוכחית
   const initYear=S.year||2026;
-  /* v1544CL: הנתונים נקראים מגיטהאב בלבד (startApp). עותק הדפדפן אינו משמש כמקור. */
+  /* v1545CL: הנתונים נקראים מגיטהאב בלבד (startApp). עותק הדפדפן אינו משמש כמקור. */
   if(!S.year) S.year=initYear;
   buildJumps();
   startPresenceLoop();
@@ -23097,7 +23102,7 @@ window.v1396ConfirmEndWorker=function(){
         var _v1542moved={};
         _v1542rows.forEach(function(r){
           var tk=key;
-          /* v1544CL: בתצוגת תפקיד, שורה שהתפקיד שלה אצל התורם הוא תפקיד אחר של העובד נספרת תחת אותו תפקיד - כמו במסך "משרות" */
+          /* v1545CL: בתצוגת תפקיד, שורה שהתפקיד שלה אצל התורם הוא תפקיד אחר של העובד נספרת תחת אותו תפקיד - כמו במסך "משרות" */
           if(mode==='role' && r.role && r.role!==key && _v1542roles.indexOf(r.role)!==-1) tk=r.role;
           if(tk!==key){
             if(!groups[tk]) groups[tk]={name:tk,workers:[],months:Array(12).fill(0),costs:Array(12).fill(0),details:Array.from({length:12},function(){return[];})};
@@ -23409,7 +23414,7 @@ window.v1396ConfirmEndWorker=function(){
 <script id="v780-funded-positions-ui">
 (function(){
   'use strict';
-  var V='v1544CL';
+  var V='v1545CL';
   function S0(){return window.S || (typeof S!=='undefined'?S:null);} 
   function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function n(x){var v=parseFloat(x);return isFinite(v)?v:0;}
@@ -23752,7 +23757,7 @@ p.assignments.push(a);return p;}
   var oldEdit=window.wdwEditDonor217;window.wdwEditDonor217=function(id){window.WDW_ADD_DONOR_MODE=false;window.WDW_EDIT_DONOR_ID=id;window.WDW_ADD_WORKER_FOR=null;window.V780_EDIT_POSITION_ID=null;if(typeof window.switchWDW==='function')window.switchWDW('input');else window.renderWDWInput();};
   window.wdwCloseEditDonor217=function(){window.WDW_EDIT_DONOR_ID=null;window.WDW_ADD_WORKER_FOR=null;window.V780_EDIT_POSITION_ID=null;window.renderWDWInput();};
   window.renderWDWInput=function(){try{if(typeof initWDW==='function')initWDW();}catch(e){}addStyle();ensureFundedPositions();var div=document.getElementById('wdw-input');if(!div)return;var html=header('WDW — ניהול','');html+='<div class="wdw-panel"><div class="wdw-panel-h"><div><div class="wdw-panel-title">תורמים / פרויקטים לניהול</div><div class="wdw-panel-note"></div></div><button class="wdw-navbtn active" onclick="wdwShowAddDonor217()">+ הוסף תורם</button></div>';if(window.WDW_ADD_DONOR_MODE)html+=addDonorForm();var active=donors().filter(function(d){return !donorStatusEnded(d);}),ended=donors().filter(donorStatusEnded);active.forEach(function(d){html+=donorRow(d);});if(ended.length){html+='<div class="wdw-ended-sep">תרומות / פרויקטים שהסתיימו</div>';ended.forEach(function(d){html+=donorRow(d);});}div.innerHTML=html+'</div></div>';};
-  document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){var t=document.querySelector('.topbar-title');if(t)t.textContent='Gisha_Ops v1544CL';if(document.title.indexOf('v1544CL')===-1)document.title=document.title.replace(/v\d+(CH|CL)/,'v1544CL');},0);});
+  document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){var t=document.querySelector('.topbar-title');if(t)t.textContent='Gisha_Ops v1545CL';if(document.title.indexOf('v1545CL')===-1)document.title=document.title.replace(/v\d+(CH|CL)/,'v1545CL');},0);});
 
   // v1413CL FINAL FIX: wdwSaveNewDonor217 - handles both form types (radio buttons and visual buttons)
   window.wdwSaveNewDonor217 = function(){
@@ -24122,8 +24127,8 @@ p.assignments.push(a);return p;}
   document.addEventListener('DOMContentLoaded',function(){
     try{syncAll();}catch(e){}
     setTimeout(function(){
-      var t=document.querySelector('.topbar-title'); if(t)t.textContent='Gisha_Ops v1544CL';
-      document.title=document.title.replace(/v\d+(CH|CL)/,'v1544CL');
+      var t=document.querySelector('.topbar-title'); if(t)t.textContent='Gisha_Ops v1545CL';
+      document.title=document.title.replace(/v\d+(CH|CL)/,'v1545CL');
     },0);
   });
 })();
@@ -24153,7 +24158,7 @@ p.assignments.push(a);return p;}
 <script id="v1413CL-monthly-cost-final-fix">
 (function(){
   'use strict';
-  var VERSION='Gisha_Ops v1544CL';
+  var VERSION='Gisha_Ops v1545CL';
   function S0(){return window.S || (typeof S!=='undefined'?S:null) || {};}
   function n(v){var x=parseFloat(String(v==null?'':v).replace(/,/g,''));return isFinite(x)?x:0;}
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -24174,7 +24179,7 @@ p.assignments.push(a);return p;}
   window.renderWDWMonthlyCost=function(){var div=document.getElementById('wdw-monthlycost');if(!div)return;var s=S0();if(!s.wdw)s.wdw={};var _vm=s.wdw&&s.wdw.viewMonth;var y=_vm?_vm.substring(0,4):yearNow(); months=monthsOfYear(y), names=workers(), monthNames=['ינו','פבר','מרץ','אפר','מאי','יונ','יול','אוג','ספט','אוק','נוב','דצמ'];var opts='';for(var yy=2024;yy<=Math.max(2031,(window.v1478LastYear?window.v1478LastYear():0));yy++)opts+='<option value="'+yy+'" '+(String(yy)===String(y)?'selected':'')+'>'+yy+'</option>';var html='<div class="wdw-shell"><div class="wdw-top"><div><div class="wdw-title">עלות משרה</div><div class="wdw-sub">עלות עובד, ניצול ושארית לפי חודשים — '+esc(y)+'</div></div><label style="font-size:13px;font-weight:700">שנה <select onchange="if(!window.S.wdw)window.S.wdw={};window.S.wdw.viewMonth=this.value+\'-01\';renderWDWMonthlyCost();" style="padding:6px 10px;border:1px solid #cbd5e1;border-radius:8px">'+opts+'</select></label></div>';html+='<div class="wdw-panel"><div style="overflow-x:auto"><table class="wdw-table" style="min-width:1100px;width:max-content"><thead><tr><th>עובד</th><th>שורה</th>';months.forEach(function(m,i){html+='<th style="text-align:center!important">'+monthNames[i]+'</th>';});html+='<th style="text-align:center!important">שנתי</th></tr></thead><tbody>';if(!names.length){html+='<tr><td colspan="15" style="text-align:center!important;color:#64748b;padding:24px!important">אין עובדים להצגה</td></tr>';}names.forEach(function(name,idx){var annual=costAnnual(name), monthly=annual/12, used=months.map(function(m){return usedFor(name,m,monthly);}), totalUsed=used.reduce(function(a,b){return a+b;},0), bg=idx%2?'#fff':'#f8fafc', labels=['עלות חודשית','נוצל ₪','נוצל %','נשאר ₪','נשאר %'];labels.forEach(function(label,ri){html+='<tr style="background:'+bg+'">';if(ri===0)html+='<td rowspan="5"><b>'+esc(name)+'</b><div class="wdw-muted">'+money(annual)+' שנתי</div></td>';html+='<td><b>'+label+'</b></td>';used.forEach(function(u){var v='',color='#334155';if(ri===0)v=money(monthly);if(ri===1){v=money(u);color=(u>monthly*1.001?'#b91c1c':(u>=monthly*.9?'#b45309':'#1d4ed8'));}if(ri===2){var p=monthly?u/monthly*100:0;v=pct(p);color=(p>100?'#b91c1c':(p>=90?'#b45309':'#1d4ed8'));}if(ri===3){v=money(Math.max(0,monthly-u));color='#15803d';}if(ri===4){v=pct(monthly?Math.max(0,monthly-u)/monthly*100:0);color='#15803d';}html+='<td style="text-align:center!important;color:'+color+'">'+v+'</td>';});var av='';if(ri===0)av=money(annual);if(ri===1)av=money(totalUsed);if(ri===2)av=pct(annual?totalUsed/annual*100:0);if(ri===3)av=money(Math.max(0,annual-totalUsed));if(ri===4)av=pct(annual?Math.max(0,annual-totalUsed)/annual*100:0);html+='<td style="text-align:center!important;font-weight:800;background:#edf2f7">'+av+'</td></tr>';});});html+='</tbody></table></div></div></div>';div.innerHTML=html;};
   function showMonthly(){['org','donor','worker','input','reports','monthlypct','monthlycost'].forEach(function(p){var d=document.getElementById('wdw-'+p);if(d)d.style.display=(p==='monthlycost')?'':'none';var b=document.getElementById('wdw-btn-'+p);if(b){b.style.background=(p==='monthlycost')?'#00897B':'#f0f0f0';b.style.color=(p==='monthlycost')?'white':'#333';b.style.fontWeight=(p==='monthlycost')?'bold':'normal';}});var box=document.querySelector('#tab-wdw .s-sec');if(box){box.style.background='transparent';box.style.boxShadow='none';box.style.padding='0';}window.renderWDWMonthlyCost();}
   var oldSwitch=window.switchWDW;window.switchWDW=function(panel){if(panel==='monthlycost'){showMonthly();return;}if(typeof oldSwitch==='function')return oldSwitch.apply(this,arguments);};
-  document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1544CL');},0);});
+  document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1545CL');},0);});
 })();
 </script>
 
@@ -24182,7 +24187,7 @@ p.assignments.push(a);return p;}
 <script id="v1413CL-monthly-cost-polish-collapse">
 (function(){
   'use strict';
-  var VERSION='Gisha_Ops v1544CL';
+  var VERSION='Gisha_Ops v1545CL';
   window.v929MonthlyCostOpen = window.v929MonthlyCostOpen || {};
 
   function S0(){return window.S || (typeof S!=='undefined'?S:null) || {};}
@@ -24204,7 +24209,7 @@ p.assignments.push(a);return p;}
   function monthCount(st,en){st=ym(st);en=ym(en);if(!st||!en)return 12;var sy=+st.slice(0,4), sm=+st.slice(5,7), ey=+en.slice(0,4), em=+en.slice(5,7);return Math.max(1,(ey-sy)*12+(em-sm)+1);}
   function rowAmount(w,d,m,monthlyCost){if(!rowActive(w,d,m))return 0;var amount=0, vt=String(w.valueType||w.fundingType||'');if(w.fixedMonths&&w.fixedMonths[m]!=null&&String(w.fixedMonths[m]).trim()!=='') amount+=n(w.fixedMonths[m]);else {var isAmt=(vt.indexOf('amount')!==-1||vt.indexOf('סכום')!==-1||(!w.valueType&&!w.fundingType&&w.totalPeriodAmount));if(isAmt&&n(w.totalPeriodAmount)>0){amount+=n(w.totalPeriodAmount)/monthCount(w.startMonth||w.startDate||d.startDate||d.startMonth,w.endMonth||w.endDate||d.endDate||d.endMonth);}else{var p=(w.monthlyPct&&w.monthlyPct[m]!=null&&String(w.monthlyPct[m]).trim()!=='')?n(w.monthlyPct[m]):n(w.value);amount+=monthlyCost*p/100;}}if(w.replaces){amount+=monthlyCost*n(w.replacesPct||w.replacementPct)/100;}(w.extraReplaces||[]).forEach(function(r){var st=ym(r.startMonth||r.replaceStartMonth||w.startMonth), en=ym(r.endMonth||r.replaceEndMonth||w.endMonth);if(st&&m<st)return;if(en&&m>en)return;amount+=monthlyCost*n(r.pct||r.percent||r.value)/100;});return amount;}
   function usedFor(name,m,monthlyCost){var total=0, nn=norm(name);donors().forEach(function(d){(d.workers||[]).forEach(function(w){if(norm(w&&w.name)===nn)total+=rowAmount(w,d,m,monthlyCost);});});return total;}
-  function setVersion(){try{var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1544CL');}catch(e){}}
+  function setVersion(){try{var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1545CL');}catch(e){}}
 
   function cellMoney(v, cls){return '<td class="v929-num '+(cls||'')+'">'+money(v)+'</td>';}
   function detailRow(key,label,values,annual,kind){
@@ -24286,7 +24291,7 @@ p.assignments.push(a);return p;}
 
 <script id="v1413CL-wdw-management-groups-and-tabs-fix">
 (function(){
-  var VERSION='Gisha_Ops v1544CL';
+  var VERSION='Gisha_Ops v1545CL';
   var PANELS=['org','donor','worker','monthlycost','input','reports','monthlypct','positions','splitcost'];
   var TITLES={active:'פעילים',pending:'ממתינים',ended:'הסתיימו',inactive:'לא פעילים'};
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -24303,7 +24308,7 @@ p.assignments.push(a);return p;}
     var end=ym(d&&d.endDate); if(end && end < thisMonth()) return 'ended';
     return 'active';
   }
-  function setVersion(){try{var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1544CL');}catch(e){}}
+  function setVersion(){try{var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1545CL');}catch(e){}}
   function setPanelButtons(active){
     PANELS.forEach(function(p){
       var b=document.getElementById('wdw-btn-'+p); if(!b)return;
@@ -24413,12 +24418,12 @@ p.assignments.push(a);return p;}
 (function(){
   'use strict';
 
-  var VERSION='Gisha_Ops v1544CL';
+  var VERSION='Gisha_Ops v1545CL';
 
   function setVersion(){
     try{
       var t=document.querySelector('.topbar-title'); if(t)t.textContent=VERSION;
-      document.title=document.title.replace(/v\d+(CH|CL)/,'v1544CL');
+      document.title=document.title.replace(/v\d+(CH|CL)/,'v1545CL');
     }catch(e){}
   }
   function S0(){return window.S || {};}
@@ -24626,7 +24631,7 @@ p.assignments.push(a);return p;}
 <script id="v1413CL-lana-ended-worker-active-month-cost-fix">
 (function(){
   'use strict';
-  var VERSION='Gisha_Ops v1544CL';
+  var VERSION='Gisha_Ops v1545CL';
   function S0(){return window.S || (typeof S!=='undefined'?S:null) || {};}
   function n(v){var x=parseFloat(String(v==null?'':v).replace(/,/g,'').replace('%','').replace('—','').trim());return isFinite(x)?x:0;}
   function norm(s){return String(s||'').trim().replace(/\s+/g,' ');}
@@ -24741,7 +24746,7 @@ p.assignments.push(a);return p;}
     window.v486RenderMonthlyPct=function(){var r=oldRender.apply(this,arguments);patchLater();return r;};
     window.v590RenderMonthlyPct=window.v486RenderMonthlyPct;window.v485RenderMonthlyPct=window.v486RenderMonthlyPct;window.v484RenderMonthlyPct=window.v486RenderMonthlyPct;
   }
-  function setV(){try{var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1544CL');}catch(e){}}
+  function setV(){try{var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1545CL');}catch(e){}}
   document.addEventListener('click',function(e){if(e.target&&e.target.closest&&e.target.closest('#wdw-btn-monthlypct,#wdw-monthlypct'))patchLater();},true);
   document.addEventListener('change',function(e){if(e.target&&e.target.closest&&e.target.closest('#wdw-monthlypct'))patchLater();},true);
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setV();patchLater();});else{setV();patchLater();}
@@ -24858,11 +24863,11 @@ p.assignments.push(a);return p;}
 <script id="v1413CL-annual-dropdown-only">
 (function(){
   'use strict';
-  var VERSION='Gisha_Ops v1544CL';
+  var VERSION='Gisha_Ops v1545CL';
 
   function setV(){
     try{
-      document.title=document.title.replace(/v\d+(CH|CL)/,'v1544CL');
+      document.title=document.title.replace(/v\d+(CH|CL)/,'v1545CL');
       var t=document.querySelector('.topbar-title');
       if(t) t.textContent=VERSION;
     }catch(e){}
@@ -24958,7 +24963,7 @@ p.assignments.push(a);return p;}
 <script id="v1413CL-year-dropdown-stability-final">
 (function(){
   'use strict';
-  var VERSION='Gisha_Ops v1544CL';
+  var VERSION='Gisha_Ops v1545CL';
   var MIN_YEAR=2026;
   function MAX_YEAR(){ return Math.max(2031, (new Date().getFullYear()+5), (window.v1478LastYear?window.v1478LastYear():0)); }
   function S0(){ try{ if(typeof S!=='undefined' && S) return S; }catch(e){} return window.S || {}; }
@@ -24969,7 +24974,7 @@ p.assignments.push(a);return p;}
   function keyFor(y){ return 'rw_gisha_data_'+String(y||((S0()||{}).year)||MIN_YEAR); }
 
   function setVersion(){
-    try{ document.title=(document.title||VERSION+' | גישה').replace(/v\d+(CH|CL)/,'v1544CL'); }catch(e){}
+    try{ document.title=(document.title||VERSION+' | גישה').replace(/v\d+(CH|CL)/,'v1545CL'); }catch(e){}
     try{ var t=document.querySelector('.topbar-title'); if(t) t.textContent=VERSION; }catch(e){}
   }
 
@@ -25026,7 +25031,7 @@ p.assignments.push(a);return p;}
   }
   function skeletonFrom(cur,y){
     var next={};
-    next.version='v1544CL';
+    next.version='v1545CL';
     next.currentUser=cur.currentUser||'';
     next.currentUserLevel=cur.currentUserLevel||'';
     next.workers=clone(cur.workers||[]);
@@ -27040,7 +27045,7 @@ async function v1438HandleLinksFile(inp){
 <script id="v1475CL-employment-terms-cost-ledger">
 (function(){
   'use strict';
-  var VERSION='Gisha_Ops v1544CL';
+  var VERSION='Gisha_Ops v1545CL';
   var BEGIN='1900-01';
   function S0(){return window.S||(typeof S!=='undefined'?S:null)||{};}
   function n(v){var x=parseFloat(String(v==null?'':v).replace(/,/g,''));return isFinite(x)?x:0;}
@@ -28448,10 +28453,10 @@ label.v1520-all:has(input:checked){background:#1565C0;border-color:#1565C0;color
 })();
 </script>
 
-<script id="v1544CL-worker-lists-by-year">
+<script id="v1545CL-worker-lists-by-year">
 (function(){
 'use strict';
-/* v1544CL: (1) בטפסי השיוך (שדות "עובד" ו"מחליף את") לא מוצעים עובדים שסיימו לפני תחילת השנה הפתוחה.
+/* v1545CL: (1) בטפסי השיוך (שדות "עובד" ו"מחליף את") לא מוצעים עובדים שסיימו לפני תחילת השנה הפתוחה.
    אפשרות שכבר נבחרה בשורה קיימת נשארת כפי שהיא. תצוגה בלבד - שום נתון וחישוב לא משתנים.
    (2) כשמחליפים שנה בסרגל הראשי, מסכי אחוז משרה / פיצול משרה / עלות משרה הפתוחים מתרעננים לשנה החדשה. */
 function S0(){ try{ if(typeof S!=='undefined'&&S) return S; }catch(e){} return window.S||{}; }
@@ -28608,7 +28613,7 @@ window.__v1533={filt:filt,hidden:hiddenNames,rerender:rerenderVisible};
   setTimeout(function(){ wrapDelete(); wrapImport(); }, 1500);
 })();
 </script>
-<script id="v1544CL-code-buttons">
+<script id="v1545CL-code-buttons">
 (function(){
   'use strict';
   var ON='background:#185fa5;color:#fff', OFF='background:#fff;color:#185fa5';
@@ -28639,9 +28644,9 @@ window.__v1533={filt:filt,hidden:hiddenNames,rerender:rerenderVisible};
 </html>
 <script id="v1413CL-final-balance-override">
 (function(){
-var VERSION='Gisha_Ops v1544CL';
+var VERSION='Gisha_Ops v1545CL';
 function n(v){var x=parseFloat(String(v==null?'':v).replace(/,/g,''));return isFinite(x)?x:0;}
-function setV(){var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1544CL');}
+function setV(){var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1545CL');}
 function d(){var S=window.S||{},id=window.WDW_EDIT_DONOR_ID;return (S.wdw&&S.wdw.donors||[]).find(x=>String(x.id)===String(id));}
 function budget(x){return n(x&&(x.totalBudget||x.budget||x.totalAmount||x.totalPeriodAmount));}
 function pfxsBefore(p){var a=[],s={};[...document.querySelectorAll('#wdw-input .v710-month-cell[data-pfx]')].some(c=>{var q=c.getAttribute('data-pfx');if(q===p)return true;if(q&&!s[q]){s[q]=1;a.push(q)}return false});return a;}
@@ -28659,9 +28664,9 @@ setV();
 
 <script id="v1413CL-v780-manual-free-balance-fix">
 (function(){
-var VERSION='Gisha_Ops v1544CL';
+var VERSION='Gisha_Ops v1545CL';
 function n(v){var x=parseFloat(String(v==null?'':v).replace(/,/g,''));return isFinite(x)?x:0;}
-function setV(){var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1544CL');}
+function setV(){var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1545CL');}
 function nextM(m){m=String(m||'').slice(0,7);if(!/^\d{4}-\d{2}$/.test(m))return'';var y=+m.slice(0,4),mo=+m.slice(5,7)+1;if(mo>12){mo=1;y++}return y+'-'+String(mo).padStart(2,'0')}
 function months(a,b){var out=[],c=String(a||'').slice(0,7),e=String(b||'').slice(0,7),g=0;if(!c||!e)return out;while(c<=e&&g++<80){out.push(c);c=nextM(c)}return out}
 function by(id){return document.getElementById(id)}
@@ -28693,9 +28698,9 @@ setV();
 
 <script id="v1413CL-v780-no-date-override-calc-fix">
 (function(){
-var VERSION='Gisha_Ops v1544CL';
+var VERSION='Gisha_Ops v1545CL';
 function n(v){var x=parseFloat(String(v==null?'':v).replace(/,/g,''));return isFinite(x)?x:0;}
-function setV(){var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1544CL');}
+function setV(){var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1545CL');}
 function nextM(m){m=String(m||'').slice(0,7);if(!/^\d{4}-\d{2}$/.test(m))return'';var y=+m.slice(0,4),mo=+m.slice(5,7)+1;if(mo>12){mo=1;y++}return y+'-'+String(mo).padStart(2,'0')}
 function months(a,b){var out=[],c=String(a||'').slice(0,7),e=String(b||'').slice(0,7),g=0;if(!c||!e)return out;while(c<=e&&g++<80){out.push(c);c=nextM(c)}return out}
 function by(id){return document.getElementById(id)}
@@ -28721,7 +28726,7 @@ setV();
 <script id="v1413CL-monthly-cost-display-only-active-months">
 (function(){
   'use strict';
-  var VERSION='Gisha_Ops v1544CL';
+  var VERSION='Gisha_Ops v1545CL';
   window.v929MonthlyCostOpen = window.v929MonthlyCostOpen || {};
   function S0(){return window.S || (typeof S!=='undefined'?S:null) || {};}
   function n(v){var x=parseFloat(String(v==null?'':v).replace(/,/g,''));return isFinite(x)?x:0;}
@@ -28788,7 +28793,7 @@ setV();
     });
     return out;
   };
-  function setVersion(){try{var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1544CL');}catch(e){}}
+  function setVersion(){try{var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1545CL');}catch(e){}}
   function td(v,cls){return '<td class="v929-num '+(cls||'')+'">'+v+'</td>';}
   function detailRow(key,label,values,annual,kind){var html='<tr class="v929-detail-row" data-detail="'+esc(key)+'" style="display:'+(window.v929MonthlyCostOpen[key]?'table-row':'none')+'"><td></td><td class="v929-label">'+esc(label)+'</td>';values.forEach(function(v){html+=td(v,kind||'');});html+='<td class="v929-num v929-annual '+(kind||'')+'">'+annual+'</td></tr>';return html;}
   window.v929ToggleCostWorker=function(key){window.v929MonthlyCostOpen[key]=!window.v929MonthlyCostOpen[key];var open=!!window.v929MonthlyCostOpen[key];document.querySelectorAll('[data-detail="'+CSS.escape(key)+'"]').forEach(function(tr){tr.style.display=open?'table-row':'none';});var ar=document.querySelector('[data-arrow="'+CSS.escape(key)+'"]');if(ar)ar.textContent=open?'▾':'◂';var row=document.querySelector('[data-main="'+CSS.escape(key)+'"]');if(row)row.classList.toggle('open',open);};
@@ -28831,13 +28836,13 @@ setV();
 <script id="v1413CL-calc-monthly-button-fix">
 (function(){
   'use strict';
-  var VERSION='Gisha_Ops v1544CL';
+  var VERSION='Gisha_Ops v1545CL';
   function n(v){var x=parseFloat(String(v==null?'':v).replace(/,/g,''));return isFinite(x)?x:0;}
   function by(id){return document.getElementById(id);}
   function ym(v){var m=String(v||'').match(/^(\d{4})-(\d{2})/);return m?m[1]+'-'+m[2]:'';}
   function nextM(m){m=ym(m);if(!m)return'';var y=+m.slice(0,4),mo=+m.slice(5,7)+1;if(mo>12){mo=1;y++}return y+'-'+String(mo).padStart(2,'0');}
   function months(a,b){var out=[],c=ym(a),e=ym(b),g=0;if(!c||!e)return out;while(c<=e&&g++<120){out.push(c);c=nextM(c)}return out;}
-  function setV(){try{var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1544CL');}catch(e){}}
+  function setV(){try{var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1545CL');}catch(e){}}
   function findPosition(posid){var S=window.S||{}, found=null;((S.wdw&&S.wdw.donors)||[]).forEach(function(d){(d.fundedPositions||[]).forEach(function(p){if(String(p.positionId)===String(posid))found=p;});});return found;}
   function readApproved(posid,p){var ft=(by('v780-pos-ft-'+posid)||{}).value||(p&&p.fundingType)||'amount';var val=n((by('v780-pos-val-'+posid)||{}).value||(ft==='amount'?(p&&p.approvedAmount):(p&&p.approvedPct)));return {ft:ft,val:val};}
   window.v780AutoRedistribute=function(posid,workerIdx,changedMonth){
@@ -28976,11 +28981,11 @@ setV();
 </style>
 <script id="v1413CL-budget-employer-costs">
 (function(){
-  var VERSION='Gisha_Ops v1544CL';
+  var VERSION='Gisha_Ops v1545CL';
   var BUDGET_COSTS={"תניה":346430.16,"דווה":310828.32,"אדם":107663.54,"סתיו":251870.94,"מעיין":98476.53,"אודיה":106400.0,"נעה":215994.36,"שי":222861.24,"ליטל":186240.28,"אסנת":296399.16,"סיגי":210502.86,"מוחמד":191387.48,"שאדי":228353.28,"סועאד":226889.76,"ניהאיה":104400.0,"עלא":279649.26,"לנא":38465.14};
   function norm(s){return String(s||'').trim().replace(/\s+/g,' ');}
   function n(v){var x=parseFloat(String(v==null?'':v).replace(/,/g,''));return isFinite(x)?x:0;}
-  function setV(){try{var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1544CL');}catch(e){}}
+  function setV(){try{var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1545CL');}catch(e){}}
   var old=window.wdwGetEmployerCostByName;
   // v1413CL: פונקציית מילוי-קדימה - מוצא את השנה האחרונה שהוגדרה בפועל, עד ואינו כולל שנים מאוחרות ממנה
   function forwardFillByYear(name, year){
@@ -29226,7 +29231,7 @@ window.wdwExportMonthlyPctXlsxBothModes=function(monthSuffixForFilename, yearFor
 <script id="v1413CL-donor-year-filter-final">
 (function(){
   'use strict';
-  var VERSION='Gisha_Ops v1544CL';
+  var VERSION='Gisha_Ops v1545CL';
   function S0(){return window.S || (typeof S!=='undefined'?S:null) || {};}
   function ensure(){var s=S0(); if(!s.wdw)s.wdw={donors:[]}; if(!Array.isArray(s.wdw.donors))s.wdw.donors=[]; return s;}
   function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -29237,7 +29242,7 @@ window.wdwExportMonthlyPctXlsxBothModes=function(monthSuffixForFilename, yearFor
   function selectedYear(){var s=ensure(), vm=ym(s.wdw.viewMonth);return String(vm?parseInt(vm.slice(0,4),10):(s.year||new Date().getFullYear()));}
   function month(){return selectedYear()+'-01';}
   function donors(){return ensure().wdw.donors||[];}
-  function setVersion(){try{var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1544CL');}catch(e){}}
+  function setVersion(){try{var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1545CL');}catch(e){}}
   function statusKey(d){
     var s=String((d&&d.status)||'active').trim().toLowerCase();
     if(s==='לא פעיל'||s==='inactive')return 'inactive';
@@ -29405,7 +29410,7 @@ window.wdwExportMonthlyPctXlsxBothModes=function(monthSuffixForFilename, yearFor
 
 <script id="v1413CL-version-guard">
 (function(){
-  function setV1030(){try{document.title=document.title.replace(/v\d+(CH|CL)/,'v1544CL');var t=document.querySelector('.topbar-title');if(t)t.textContent='Gisha_Ops v1544CL';}catch(e){}}
+  function setV1030(){try{document.title=document.title.replace(/v\d+(CH|CL)/,'v1545CL');var t=document.querySelector('.topbar-title');if(t)t.textContent='Gisha_Ops v1545CL';}catch(e){}}
   document.addEventListener('DOMContentLoaded',setV1030);
   setTimeout(setV1030,0);
 })();
@@ -29415,7 +29420,7 @@ window.wdwExportMonthlyPctXlsxBothModes=function(monthSuffixForFilename, yearFor
 <script id="v1413CL-single-source-calculation-only">
 (function(){
   'use strict';
-  var VERSION='Gisha_Ops v1544CL';
+  var VERSION='Gisha_Ops v1545CL';
   function S0(){return window.S || (typeof S!=='undefined'?S:null) || {};}
   function n(v){var x=parseFloat(String(v==null?'':v).replace(/,/g,'').replace('%','').trim());return isFinite(x)?x:0;}
   function norm(s){return String(s||'').trim().replace(/\s+/g,' ');}
@@ -29458,7 +29463,7 @@ window.wdwExportMonthlyPctXlsxBothModes=function(monthSuffixForFilename, yearFor
     window.calcWorkerPct=function(row,m){var res={base:0,replacement:0,total:0};if(!row||!row.worker||!row.donor||!m)return res;var active=(typeof window.rowActive==='function')?window.rowActive(row.worker,row.donor,m):true;if(!active)return res;var repl=replacementPct(row.worker,m), total=rowTotalPct(row.worker,row.donor,m), base=Math.max(0,total-repl);res.base=round1(base);res.replacement=round1(repl);res.total=round1(total);return res;};
     if(window.wdwCH768){window.wdwCH768.rowAmount=function(w,d,m){return sourceAmount(w,d,m);};window.wdwCH768.rowPct=function(w,d,m){return rowTotalPct(w,d,m);};window.wdwCH768.monthlyAmount=monthlyAmount;window.wdwCH768.annualAmount=annualAmount;window.wdwCH768.monthlyPct=monthlyPct;window.wdwCH768.annualPct=annualPct;}
     window.wdwMoneyEngine772={monthlyAmount:monthlyAmount,monthlyPct:monthlyPct,annualAmount:annualAmount,annualPct:annualPct,monthlyCost:monthlyCost,annualCost:annualCost};
-    try{var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1544CL');}catch(e){}
+    try{var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1545CL');}catch(e){}
   }
   wire();
   document.addEventListener('DOMContentLoaded',wire);
@@ -29586,7 +29591,7 @@ window.wdwExportMonthlyPctXlsxBothModes=function(monthSuffixForFilename, yearFor
 <script id="v1413CL-org-dashboard-clean-redesign">
 (function(){
   'use strict';
-  var VERSION='Gisha_Ops v1544CL';
+  var VERSION='Gisha_Ops v1545CL';
   function S0(){
     try{ if(typeof S!=='undefined' && S && (S.wdw||S.workers)) return S; }catch(e){}
     try{ if(window.S && (window.S.wdw||window.S.workers)) return window.S; }catch(e){}
@@ -29625,7 +29630,7 @@ window.wdwExportMonthlyPctXlsxBothModes=function(monthSuffixForFilename, yearFor
   function attentionRow(label,sub,count,cls){return '<div class="org1110-row"><div><b>'+esc(label)+'</b><small>'+esc(sub)+'</small></div><span class="org1110-count '+cls+'">'+esc(count)+'</span></div>';}
   function miniLink(txt,fn){return '<button class="org1110-link" onclick="'+fn+'">'+esc(txt)+' ‹</button>';}
   function render(){
-    try{var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1544CL');}catch(e){}
+    try{var t=document.querySelector('.topbar-title');if(t)t.textContent=VERSION;document.title=document.title.replace(/v\d+(CH|CL)/,'v1545CL');}catch(e){}
     var div=document.getElementById('wdw-org');if(!div)return;var m=month(), y=year(), yMonths=monthList(y), ds=donors();
     var active=ds.filter(function(d){return statusKey(d)==='active'&&inRange(d,m);});
     var pending=ds.filter(function(d){return statusKey(d)==='pending'&&inRange(d,m);});
@@ -29648,11 +29653,11 @@ window.wdwExportMonthlyPctXlsxBothModes=function(monthSuffixForFilename, yearFor
 <script id="v1413CL-two-year-dropdowns-final-fix">
 (function(){
   'use strict';
-  var VERSION='Gisha_Ops v1544CL';
+  var VERSION='Gisha_Ops v1545CL';
 
   function setVersion(){
     try{
-      document.title = (document.title||'Gisha_Ops v1544CL | גישה').replace(/v\d+(CH|CL)/,'v1544CL');
+      document.title = (document.title||'Gisha_Ops v1545CL | גישה').replace(/v\d+(CH|CL)/,'v1545CL');
       var t=document.querySelector('.topbar-title');
       if(t) t.textContent=VERSION;
     }catch(e){}
@@ -29807,7 +29812,7 @@ window.wdwExportMonthlyPctXlsxBothModes=function(monthSuffixForFilename, yearFor
 <script id="v1413CL-final-dropdown-and-syntax-fix">
 (function(){
   'use strict';
-  var VERSION='Gisha_Ops v1544CL';
+  var VERSION='Gisha_Ops v1545CL';
 
   function S0(){ try{ if(typeof S!=='undefined' && S) return S; }catch(e){} return window.S || {}; }
   function setS(obj){ try{ S=obj; }catch(e){} window.S=obj; }
@@ -29816,7 +29821,7 @@ window.wdwExportMonthlyPctXlsxBothModes=function(monthSuffixForFilename, yearFor
   function keyFor(y){ try{ if(typeof storeKey==='function') return storeKey(y); }catch(e){} return 'rw_gisha_data_'+y; }
 
   function setVersion(){
-    try{ document.title=(document.title||VERSION+' | גישה').replace(/v\d+(CH|CL)/,'v1544CL'); }catch(e){}
+    try{ document.title=(document.title||VERSION+' | גישה').replace(/v\d+(CH|CL)/,'v1545CL'); }catch(e){}
     try{ var t=document.querySelector('.topbar-title'); if(t) t.textContent=VERSION; }catch(e){}
   }
 
@@ -32112,7 +32117,7 @@ html.v1227-leave-scroll-lock,body.v1227-leave-scroll-lock{overflow:hidden!import
         '<span onclick="document.getElementById(\''+id+'\').remove();updateExpenseTotals();" style="color:#94a3b8;cursor:pointer;font-size:16px">&times;</span>'+
       '</div>'+
       '<div class="exrowBudgetInfo" style="display:none;padding:0 2px"></div>'+
-      '<div style="display:flex;align-items:center;gap:8px"><span style="font-size:11px;color:#64748b;white-space:nowrap">הערה<span style="color:#94a3b8"> · <bdi dir="ltr">Note</bdi></span></span><input class="exrowNote" placeholder="הערה לתורם זה, לא חובה" style="flex:1;height:32px;border:1px solid #cbd5e1;border-radius:8px;padding:4px 10px;font-size:12px"/></div>';
+      '<div style="display:flex;align-items:center;gap:8px"><span style="font-size:11px;color:#64748b;white-space:nowrap">הערה<span style="color:#94a3b8"> · <bdi dir="ltr">Note</bdi></span></span><textarea class="exrowNote" rows="1" placeholder="הערה לתורם זה, לא חובה" oninput="v1545Grow(this)" style="flex:1;min-height:32px;height:32px;border:1px solid #cbd5e1;border-radius:8px;padding:6px 10px;font-size:12px;font-family:inherit;line-height:1.5;resize:vertical;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere"></textarea></div>';
     wrap.appendChild(div);
     var amtInp = div.querySelector('.exrowAmt');
     var donorSel = div.querySelector('.exrowDonor');
@@ -32238,7 +32243,7 @@ html.v1227-leave-scroll-lock,body.v1227-leave-scroll-lock{overflow:hidden!import
         }
         sel.value = sp.donor;
         row.querySelector('.exrowAmt').value = sp.amount;
-        row.querySelector('.exrowNote').value = sp.note || '';
+        row.querySelector('.exrowNote').value = sp.note || ''; window.v1545Grow(row.querySelector('.exrowNote'));
         updateExpenseRowBudgetInfo(row);
       });
     } else {
@@ -32819,8 +32824,8 @@ html.v1227-leave-scroll-lock,body.v1227-leave-scroll-lock{overflow:hidden!import
       h += '<div style="flex:1;text-align:left;direction:ltr;font-size:14px;font-weight:700;color:#111827" onclick="toggleDonorRow(\''+dn+'\')">'+fmt0(totalCommit)+'</div>';
       h += '<div style="flex:1;text-align:left;direction:ltr;font-size:14px;font-weight:700;color:#111827" onclick="toggleDonorRow(\''+dn+'\')">'+fmt0(totalUsed)+'</div>';
       h += '<div style="flex:1;text-align:left;direction:ltr;font-size:14px;font-weight:700;color:'+v1511RemColor+'" onclick="toggleDonorRow(\''+dn+'\')">'+fmt0(remaining)+'</div>';
-      h += '<div class="v1544-t v1544-tc" style="font-size:14px;font-weight:700;color:#412402" onclick="toggleDonorRow(\''+dn+'\')">'+fmt0(v1544CommitAll)+'</div>';
-      h += '<div class="v1544-t v1544-tc" style="font-size:14px;font-weight:700;color:#412402" onclick="toggleDonorRow(\''+dn+'\')">'+fmt0(v1544UsedAll)+'</div>';
+      h += '<div class="v1544-t v1544-tc" style="font-size:14px;font-weight:700;color:#042C53" onclick="toggleDonorRow(\''+dn+'\')">'+fmt0(v1544CommitAll)+'</div>';
+      h += '<div class="v1544-t v1544-tc" style="font-size:14px;font-weight:700;color:#042C53" onclick="toggleDonorRow(\''+dn+'\')">'+fmt0(v1544UsedAll)+'</div>';
       h += '<div class="v1544-t v1544-tc" style="font-size:14px;font-weight:700;color:'+v1544RemAllColor+'" onclick="toggleDonorRow(\''+dn+'\')">'+fmt0(v1544RemAll)+'</div>';
       h += '<div style="width:100px;text-align:center;white-space:nowrap">';
       h += '<span onclick="openDonorCommitmentModal(\''+dn+'\')" style="color:#073f3d;cursor:pointer;font-size:12px;font-weight:700;margin-inline-end:10px">עריכה</span>';
@@ -32840,7 +32845,7 @@ html.v1227-leave-scroll-lock,body.v1227-leave-scroll-lock{overflow:hidden!import
         h += '<thead><tr>'+
              '<th colspan="2" style="padding:8px 10px"></th>'+
              '<th colspan="4" style="background:#eef0f3;padding:8px 10px;text-align:center;color:#344054;font-weight:900;font-size:12px">שנת '+year+'</th>'+
-             '<th colspan="3" style="background:#854F0B;padding:8px 10px;text-align:center;color:#fff;font-weight:900;font-size:12px">כל התקופה <bdi dir="ltr">'+v1511F.y+'\u2013'+v1511T.y+'</bdi></th>'+
+             '<th colspan="3" style="background:#B5D4F4;padding:8px 10px;text-align:center;color:#0C447C;font-weight:900;font-size:12px">כל התקופה <bdi dir="ltr">'+v1511F.y+'\u2013'+v1511T.y+'</bdi></th>'+
              '</tr><tr>'+
              '<th style="background:#f6f7f9;padding:11px 10px;text-align:right;color:#344054;font-weight:900;font-size:12px">קטגוריה</th>'+
              '<th style="background:#f6f7f9;padding:11px 10px;text-align:center;color:#344054;font-weight:900;font-size:12px">שנה</th>'+
@@ -32848,9 +32853,9 @@ html.v1227-leave-scroll-lock,body.v1227-leave-scroll-lock{overflow:hidden!import
              '<th style="background:#f6f7f9;padding:11px 10px;text-align:center;color:#344054;font-weight:900;font-size:12px">ניצול</th>'+
              '<th style="background:#f6f7f9;padding:11px 10px;text-align:center;color:#344054;font-weight:900;font-size:12px">יתרה</th>'+
              '<th style="background:#f6f7f9;padding:11px 10px;text-align:center;color:#344054;font-weight:900;font-size:12px">מספר הוצאות</th>'+
-             '<th style="background:#FAEEDA;padding:11px 10px;text-align:center;color:#633806;font-weight:900;font-size:12px">תקציב כולל</th>'+
-             '<th style="background:#FAEEDA;padding:11px 10px;text-align:center;color:#633806;font-weight:900;font-size:12px">נוצל בכל השנים</th>'+
-             '<th style="background:#FAEEDA;padding:11px 10px;text-align:center;color:#633806;font-weight:900;font-size:12px">יתרה כוללת</th>'+
+             '<th style="background:#B5D4F4;padding:11px 10px;text-align:center;color:#0C447C;font-weight:900;font-size:12px">תקציב כולל</th>'+
+             '<th style="background:#B5D4F4;padding:11px 10px;text-align:center;color:#0C447C;font-weight:900;font-size:12px">נוצל בכל השנים</th>'+
+             '<th style="background:#B5D4F4;padding:11px 10px;text-align:center;color:#0C447C;font-weight:900;font-size:12px">יתרה כוללת</th>'+
              '</tr></thead><tbody>';
         allCatNames.forEach(function(catName){
           var c = myCommits.filter(function(x){ return x.category===catName; })[0];
@@ -32871,9 +32876,9 @@ html.v1227-leave-scroll-lock,body.v1227-leave-scroll-lock{overflow:hidden!import
                '<td style="padding:10px;text-align:left;direction:ltr;border-bottom:1px solid #edf1f5;color:#1e293b;font-size:12px">'+fmt0(usedForCat)+'</td>'+
                '<td style="padding:10px;text-align:left;direction:ltr;border-bottom:1px solid #edf1f5;color:#027a48;font-weight:700;font-size:12px">'+fmt0(remForCat)+'</td>'+
                '<td style="padding:10px;text-align:center;border-bottom:1px solid #edf1f5;color:#1e293b;font-size:12px">'+countForCat+'</td>'+
-               '<td style="padding:10px;text-align:left;direction:ltr;border-bottom:1px solid #edf1f5;background:#FAEEDA;color:#412402;font-weight:700;font-size:12px">'+fmt0(v1544CatBudgetAll)+'</td>'+
-               '<td style="padding:10px;text-align:left;direction:ltr;border-bottom:1px solid #edf1f5;background:#FAEEDA;color:#412402;font-size:12px">'+fmt0(v1544CatUsedAll)+'</td>'+
-               '<td style="padding:10px;text-align:left;direction:ltr;border-bottom:1px solid #edf1f5;background:#FAEEDA;color:'+(v1544CatRemAll < -0.5 ? '#b42318' : '#027a48')+';font-weight:700;font-size:12px">'+fmt0(v1544CatRemAll)+'</td></tr>';
+               '<td style="padding:10px;text-align:left;direction:ltr;border-bottom:1px solid #edf1f5;background:#E6F1FB;color:#042C53;font-weight:700;font-size:12px">'+fmt0(v1544CatBudgetAll)+'</td>'+
+               '<td style="padding:10px;text-align:left;direction:ltr;border-bottom:1px solid #edf1f5;background:#E6F1FB;color:#042C53;font-size:12px">'+fmt0(v1544CatUsedAll)+'</td>'+
+               '<td style="padding:10px;text-align:left;direction:ltr;border-bottom:1px solid #edf1f5;background:#E6F1FB;color:'+(v1544CatRemAll < -0.5 ? '#b42318' : '#027a48')+';font-weight:700;font-size:12px">'+fmt0(v1544CatRemAll)+'</td></tr>';
         });
         h += '</tbody></table>';
       } else {
@@ -33799,7 +33804,7 @@ init();
       v1491Warm=true;
       try{ window.v486RenderMonthlyPct(); }catch(e0){ console.warn('v1515CL warm',e0); }
       var selfW=this, argsW=arguments;
-      setTimeout(function(){ try{ window.wdwProcessTimesheetFile.apply(selfW,argsW); }catch(e1){ console.warn('v1544CL',e1); } },800);
+      setTimeout(function(){ try{ window.wdwProcessTimesheetFile.apply(selfW,argsW); }catch(e1){ console.warn('v1545CL',e1); } },800);
       return;
     }
     window.__v1449Rows=null; DOMT=null;
@@ -33818,7 +33823,7 @@ init();
         tr.forEach(function(t){
           var d=byName[t.donor];
           if(!d) return;
-          if(d.status==='pending') return; /* v1544CL: תורם ממתין לא נכנס לטיימשיט */
+          if(d.status==='pending') return; /* v1545CL: תורם ממתין לא נכנס לטיימשיט */
           var ts=(d.timesheetName||'').trim()||String(d.name||'').trim();
           if(!ts) return;
           if(!acc[ts]){acc[ts]={worker:name,donor:d.name,tsName:ts,pct:0}; list.push(acc[ts]);}
@@ -34312,7 +34317,7 @@ function open(){build();M.asg={};watchWorkers();refreshAll();}
 function hookSwitch(){
   if(typeof window.switchTab!=='function'||window.switchTab.__pm)return;
   var orig=window.switchTab;
-  window.switchTab=function(name){var r=orig.apply(this,arguments);if(name==='payrollmark'){try{open();}catch(e){console.warn('v1544CL',e);}}return r;};
+  window.switchTab=function(name){var r=orig.apply(this,arguments);if(name==='payrollmark'){try{open();}catch(e){console.warn('v1545CL',e);}}return r;};
   window.switchTab.__pm=true;
 }
 
@@ -34376,7 +34381,7 @@ function watchWorkers(){
 }
 function init(){build();hookSwitch();watchWorkers();}
 if($('tab-payrollmark'))init();else document.addEventListener('DOMContentLoaded',init);
-window.PayrollMark={open:function(){if(typeof window.switchTab==='function')window.switchTab('payrollmark');},_M:M,_v:'v1544CL'};
+window.PayrollMark={open:function(){if(typeof window.switchTab==='function')window.switchTab('payrollmark');},_M:M,_v:'v1545CL'};
 })();
 
 </script>
@@ -34508,7 +34513,7 @@ document.head.appendChild(st);
 ['input','change','click'].forEach(function(ev){document.addEventListener(ev,function(e){var t=e.target;if(t&&t.closest&&t.closest('.v780-pos-form'))soon(60);},true);});
 new MutationObserver(function(recs){if(BUSY)return;for(var i=0;i<recs.length;i++){var t=recs[i].target;if(!(t&&t.closest&&t.closest('.v1459-nl'))){soon(40);return;}}}).observe(document.body,{childList:true,subtree:true});
 soon(200);
-window.V1459LiveRemaining={refresh:refresh,_calc:function(name,m){CC={};var y=parseInt(m.slice(0,4),10);var mAt=monthlyFn(name,y)(m);var u=0;try{u=n(window.usedFor(name,m,mAt));}catch(e){}return {mAt:mAt,used:u,active:!!window.activeForName(name,m)};},_v:'v1544CL'};
+window.V1459LiveRemaining={refresh:refresh,_calc:function(name,m){CC={};var y=parseInt(m.slice(0,4),10);var mAt=monthlyFn(name,y)(m);var u=0;try{u=n(window.usedFor(name,m,mAt));}catch(e){}return {mAt:mAt,used:u,active:!!window.activeForName(name,m)};},_v:'v1545CL'};
 })();
 </script>
 
@@ -34608,12 +34613,12 @@ function init(){
   if(mainSal&&!mainSal.getAttribute('data-v1461')){
     mainSal.setAttribute('data-v1461','1');
     mainSal.addEventListener('click',function(){
-      setTimeout(function(){try{window.switchSalarySubTab('combined');}catch(e){console.warn('v1544CL',e);}},0);
+      setTimeout(function(){try{window.switchSalarySubTab('combined');}catch(e){console.warn('v1545CL',e);}},0);
     });
   }
 }
 if($('tab-timesheet'))init();else document.addEventListener('DOMContentLoaded',init);
-window.V1460Nav={go:go,_v:'v1544CL'};
+window.V1460Nav={go:go,_v:'v1545CL'};
 })();
 </script>
 
@@ -35225,7 +35230,7 @@ function render(){
 }
 function init(){css();build();}
 if($('tab-employercost'))init();else document.addEventListener('DOMContentLoaded',init);
-window.EmployerCost={_E:E,_mergeAndSave:mergeAndSave,_showYear:showYear,_model:model,_sheet:function(v){return buildSheet(model(),v||E.view);},_v:'v1544CL'};
+window.EmployerCost={_E:E,_mergeAndSave:mergeAndSave,_showYear:showYear,_model:model,_sheet:function(v){return buildSheet(model(),v||E.view);},_v:'v1545CL'};
 })();
 </script>
 
@@ -36172,7 +36177,7 @@ function rebalanceOpen(posid){
   };
 });
 soon();
-window.V1493AmountCorrection={compute:compute,newValues:newValues,_v:'v1544CL'};
+window.V1493AmountCorrection={compute:compute,newValues:newValues,_v:'v1545CL'};
 })();
 </script>
 <script id="v1515CL-github-source">
@@ -36193,7 +36198,7 @@ window.V1493AmountCorrection={compute:compute,newValues:newValues,_v:'v1544CL'};
 
   window.v1498Notice=function(){
     try{
-      return; /* v1544CL: ללא הודעה קופצת */
+      return; /* v1545CL: ללא הודעה קופצת */
       if(document.getElementById('v1498-notice')) return;
       var d=document.createElement('div');
       d.id='v1498-notice';
@@ -36247,7 +36252,7 @@ window.V1493AmountCorrection={compute:compute,newValues:newValues,_v:'v1544CL'};
   }
   window.v1498Pull=pull; window.v1498PullAll=pullAll;
 
-  /* v1544CL: אם אי אפשר לקרוא את השנה מגיטהאב - לא פותחים אותה ולא מציגים עותק ישן מהדפדפן */
+  /* v1545CL: אם אי אפשר לקרוא את השנה מגיטהאב - לא פותחים אותה ולא מציגים עותק ישן מהדפדפן */
   function v1533Fail(y){
     try{
       var d=document.getElementById('v1533-fail'); if(d) d.remove();
@@ -36594,7 +36599,7 @@ window.V1493AmountCorrection={compute:compute,newValues:newValues,_v:'v1544CL'};
     if(l){ try{ new MutationObserver(function(){ if(!document.getElementById('v1507-nav')) buildBar(); }).observe(l,{childList:true,subtree:true}); }catch(e){} }
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
-  window.V1507YearRedraw={redraw:redraw,sync:sync,_v:'v1544CL'};
+  window.V1507YearRedraw={redraw:redraw,sync:sync,_v:'v1545CL'};
 })();
 </script>
 <script id="v1515CL-redaction">
@@ -36878,7 +36883,7 @@ function init(){
   try{ new MutationObserver(later).observe(document.body,{childList:true,subtree:true}); }catch(e){}
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
-window.V1509Redact={go:go,_v:'v1544CL'};
+window.V1509Redact={go:go,_v:'v1545CL'};
 })();
 </script>
 
@@ -36899,7 +36904,7 @@ window.V1509Redact={go:go,_v:'v1544CL'};
 #tab-expenses #expensesDonorsListWrap .v1511-multi{background:#e6f1fb;color:#0c447c;}
 </style>
 
-<script id="v1544CL-donor-order">
+<script id="v1545CL-donor-order">
 window.v1544OrderDonors=function(names){
   var c=(window.S&&window.S.expensesCommitments)||[], span={};
   c.forEach(function(x){ var d=x&&x.donor; if(!d) return; var f=Number(x.fromYear), t=Number(x.toYear);
@@ -36911,7 +36916,7 @@ window.v1544OrderDonors=function(names){
   });
 };
 </script>
-<style id="v1544CL-donors-style">
+<style id="v1545CL-donors-style">
 #tab-expenses #expensesDonorsListWrap>div>div.v1544-grp.v1544-grp.v1544-grp,
 #tab-expenses #expensesDonorsListWrap>div>div.v1544-hdr.v1544-hdr.v1544-hdr,
 #tab-expenses #expensesDonorsListWrap>div>div:not(.donorBodyRow):not(.v1511-sec):not(.v1544-grp):not(.v1544-hdr){
@@ -36922,15 +36927,129 @@ window.v1544OrderDonors=function(names){
 #tab-expenses #expensesDonorsListWrap>div>div.v1544-grp.v1544-grp>div{direction:rtl!important;text-align:center!important;padding:8px 0;color:#fff!important;}
 #tab-expenses #expensesDonorsListWrap>div>div.v1544-grp.v1544-grp>div.v1544-sp:first-child{grid-column:span 2;}
 #tab-expenses #expensesDonorsListWrap>div>div.v1544-grp.v1544-grp>div.v1544-g1{grid-column:span 3;border-left:1px solid rgba(255,255,255,.3);border-right:1px solid rgba(255,255,255,.3);}
-#tab-expenses #expensesDonorsListWrap>div>div.v1544-grp.v1544-grp>div.v1544-g2{grid-column:span 3;background:#854F0B;}
+#tab-expenses #expensesDonorsListWrap>div>div.v1544-grp.v1544-grp>div.v1544-g2{grid-column:span 3;background:#B5D4F4;color:#0C447C!important;}
 #tab-expenses #expensesDonorsListWrap>div>div.v1544-hdr.v1544-hdr.v1544-hdr{background:#1f7462!important;color:#fff!important;border-bottom:1px solid #185e50!important;min-height:44px;font-size:12px;font-weight:800;}
 #tab-expenses #expensesDonorsListWrap>div>div.v1544-hdr.v1544-hdr>div{color:#fff!important;font-weight:800!important;text-align:center!important;direction:rtl!important;padding:0 4px;}
 #tab-expenses #expensesDonorsListWrap>div>div.v1544-hdr.v1544-hdr>div:first-child{text-align:right!important;padding-right:16px;}
-#tab-expenses #expensesDonorsListWrap>div>div.v1544-hdr.v1544-hdr>div.v1544-t{background:#854F0B;align-self:stretch;display:flex;align-items:center;justify-content:center;}
+#tab-expenses #expensesDonorsListWrap>div>div.v1544-hdr.v1544-hdr>div.v1544-t{background:#B5D4F4;color:#0C447C!important;align-self:stretch;display:flex;align-items:center;justify-content:center;}
 #tab-expenses #expensesDonorsListWrap>div>div:not(.donorBodyRow):not(.v1511-sec):not(.v1544-grp):not(.v1544-hdr)>div.v1544-tc{
-  background:#FAEEDA;align-self:stretch;display:flex!important;align-items:center;justify-content:center;text-align:center!important;direction:ltr!important;
+  background:#E6F1FB;align-self:stretch;display:flex!important;align-items:center;justify-content:center;text-align:center!important;direction:ltr!important;
 }
 </style>
+<script id="v1545CL-pubtrans">
+(function(){
+  'use strict';
+  var CAT='פרסום ותרגום';
+  function S0(){ return window.S||{}; }
+  function esc(x){ return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function f0(v){ return Math.round(Number(v)||0).toLocaleString('he-IL'); }
+  function balColor(v){ return v<-0.5?'#b42318':(Math.abs(v)<0.5?'#667085':'#027a48'); }
+  function allRecords(){
+    var cur=S0().expenseRecords||[], seen={}, out=cur.slice();
+    cur.forEach(function(r){ seen[r&&r.id!=null?'i'+r.id:'j'+JSON.stringify(r)]=1; });
+    var c={}; try{ c=(window.__v1519&&window.__v1519.cacheGet&&window.__v1519.cacheGet())||{}; }catch(e){}
+    Object.keys(c).forEach(function(y){
+      if(String(y)===String(S0().year)) return;
+      var f=c[y]; if(!f||!Array.isArray(f.expenseRecords)) return;
+      f.expenseRecords.forEach(function(r){ var k=r&&r.id!=null?'i'+r.id:'j'+JSON.stringify(r); if(!seen[k]){ seen[k]=1; out.push(r); } });
+    });
+    return out;
+  }
+  function year(){ return window.getExpensesYear?window.getExpensesYear():new Date().getFullYear(); }
+  var LT='<span dir="ltr">', LE='</span>';
+  function cellLight(v,extra){ return '<div style="background:#E6F1FB;align-self:stretch;display:flex;align-items:center;justify-content:center;color:#042C53;'+(extra||'')+'">'+v+'</div>'; }
+  var GRID='display:grid;grid-template-columns:minmax(230px,1.6fr) repeat(6,minmax(96px,1fr));';
+  window.v1545RenderPubTrans=function(){
+    var wrap=document.getElementById('pubTransWrap'); if(!wrap) return;
+    var y=year(), S=S0();
+    var commits=(S.expensesCommitments||[]).filter(function(c){ return c.category===CAT; });
+    var recs=allRecords(), per={};
+    function D(n){ return per[n]||(per[n]={name:n,yb:0,yu:0,ab:0,au:0,hasYear:false,rows:{},order:[]}); }
+    commits.forEach(function(c){ var d=D(c.donor), a=Number(c.amount)||0; d.ab+=a; if(y>=c.fromYear&&y<=c.toYear){ d.yb+=a; d.hasYear=true; } });
+    recs.forEach(function(r){
+      (r.splits||[]).forEach(function(sp){
+        if((sp.category||r.category||'')!==CAT) return;
+        var d=D(sp.donor), a=Number(sp.amount)||0; d.au+=a;
+        if(r.year===y){
+          d.yu+=a;
+          var k=r.id!=null?String(r.id):String(r.number);
+          var row=d.rows[k]; if(!row){ row=d.rows[k]={rec:r,amount:0,notes:[]}; d.order.push(k); }
+          row.amount+=a; if(String(sp.note||'').trim()) row.notes.push(String(sp.note).trim());
+        }
+      });
+    });
+    var names=Object.keys(per).filter(function(n){ return per[n].hasYear||per[n].yu>0; });
+    names=(typeof window.v1544OrderDonors==='function')?window.v1544OrderDonors(names):names.sort();
+    var ySel='<select id="pt-year" onchange="v1545PtYear(this.value)" style="height:34px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;padding:4px 12px;font-size:13px;font-weight:700;min-width:90px">';
+    var g=document.getElementById('expensesYearSel');
+    if(g) Array.prototype.forEach.call(g.options,function(o){ ySel+='<option value="'+esc(o.value)+'"'+(String(o.value)===String(y)?' selected':'')+'>'+esc(o.textContent)+'</option>'; });
+    ySel+='</select>';
+    var h='<div style="direction:rtl">';
+    h+='<div style="display:flex;align-items:center;gap:16px;margin-bottom:14px;flex-wrap:wrap"><div><div style="font-size:21px;font-weight:800;color:#073f3d">פרסום ותרגום · '+LT+'Publications &amp; Translations'+LE+'</div><div style="font-size:13px;color:#64748b">התקדמות לפי תורם · '+LT+'Progress by donor'+LE+'</div></div><div style="flex:1"></div><div style="font-size:12px;color:#64748b;text-align:center;line-height:1.25">שנה<div dir="ltr">Year</div></div>'+ySel+'</div>';
+    if(!names.length){
+      h+='<div style="background:#fff;border:1px solid #d5dce3;border-radius:12px;padding:18px;font-size:13px;color:#94a3b8">אין תורמים עם הקצאה בקטגוריה "פרסום ותרגום" בשנת '+y+' · '+LT+'No donors with an allocation in this category for '+y+LE+'</div></div>';
+      wrap.innerHTML=h; return;
+    }
+    h+='<div style="overflow-x:auto"><div style="min-width:1000px">';
+    h+='<div style="border-radius:10px;overflow:hidden;margin-bottom:10px">';
+    h+='<div style="'+GRID+'background:#185e50;color:#fff;font-size:13px;font-weight:800;text-align:center"><div></div><div style="grid-column:span 3;padding:6px 0;border-left:1px solid rgba(255,255,255,.3);border-right:1px solid rgba(255,255,255,.3);line-height:1.25">שנת '+y+'<div style="font-weight:500" dir="ltr">Year '+y+'</div></div><div style="grid-column:span 3;padding:6px 0;background:#B5D4F4;color:#0C447C;line-height:1.25">כל התקופה<div style="font-weight:500" dir="ltr">Whole period</div></div></div>';
+    h+='<div style="'+GRID+'background:#1f7462;color:#fff;font-size:13px;font-weight:800;text-align:center;align-items:center;min-height:48px;line-height:1.25"><div style="text-align:right;padding-right:16px">תורם<div style="font-weight:500" dir="ltr">Donor</div></div><div>תקציב<div style="font-weight:500" dir="ltr">Budget</div></div><div>ביצוע<div style="font-weight:500" dir="ltr">Actual</div></div><div>יתרה<div style="font-weight:500" dir="ltr">Balance</div></div>'
+      +['תקציב כולל|Total budget','ביצוע כולל|Total actual','יתרה כוללת|Total balance'].map(function(t){ var p=t.split('|'); return '<div style="background:#B5D4F4;color:#0C447C;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center">'+p[0]+'<div style="font-weight:500" dir="ltr">'+p[1]+'</div></div>'; }).join('')+'</div></div>';
+    h+='<div style="display:flex;flex-direction:column;gap:10px">';
+    var open=window.__v1545Open;
+    names.forEach(function(n){
+      var d=per[n], isOpen=(open===n), yr=d.yb-d.yu, ar=d.ab-d.au;
+      var border=isOpen?'2.5px solid #1f7a63':'1px solid #cfd6dd';
+      h+='<div style="border:'+border+';border-radius:10px;overflow:hidden;background:#fff">';
+      h+='<div data-pt="'+esc(n)+'" onclick="v1545PtToggle(this.getAttribute(\'data-pt\'))" style="'+GRID+'align-items:center;text-align:center;font-size:15px;min-height:'+(isOpen?60:56)+'px;cursor:pointer;'+(isOpen?'background:#E1F5EE;':'')+'">';
+      h+='<div style="text-align:right;padding:8px 16px;font-weight:800;color:'+(isOpen?'#085041':'#1f7a63')+';font-size:'+(isOpen?16:15)+'px;direction:ltr;text-align:right">'+(isOpen?'\u25be ':'\u25b8 ')+esc(n)+(isOpen?' <span dir="rtl" style="font-size:11px;background:#1f7a63;color:#fff;border-radius:10px;padding:2px 8px;font-weight:500">פתוח · <span dir="ltr">Open</span></span>':'')+(d.hasYear?'':'<div dir="rtl" style="font-size:11px;color:#b45309;font-weight:500">אין הקצאה רשומה · <span dir="ltr">No allocation recorded</span></div>')+'</div>';
+      h+='<div>'+f0(d.yb)+'</div><div>'+f0(d.yu)+'</div><div style="color:'+balColor(yr)+';font-weight:800">'+f0(yr)+'</div>';
+      h+=cellLight(f0(d.ab))+cellLight(f0(d.au))+cellLight(f0(ar),'color:'+balColor(ar)+';font-weight:800;');
+      h+='</div>';
+      if(isOpen){
+        h+='<div style="padding:14px 22px 18px;border-top:1px solid #cfd6dd;background:#fff">';
+        h+='<div style="display:flex;align-items:baseline;gap:12px;margin-bottom:10px;flex-wrap:wrap"><div style="font-size:15px;font-weight:800;color:#073f3d">הוצאות ששויכו לתורם הזה · '+LT+'Expenses allocated to this donor'+LE+'</div><div style="font-size:13px;color:#64748b">שנת '+y+' · '+d.order.length+' הוצאות · '+LT+'Year '+y+' · '+d.order.length+' expenses'+LE+'</div></div>';
+        if(!d.order.length){ h+='<div style="font-size:12px;color:#94a3b8">אין הוצאות ששויכו בשנה זו · '+LT+'No expenses allocated this year'+LE+'</div>'; }
+        else {
+          var th=function(he,en,al){ return '<th style="padding:7px 8px;background:#f1f4f7;color:#475467;font-weight:800;font-size:12px;text-align:'+(al||'center')+';line-height:1.25">'+he+'<div style="font-weight:500" dir="ltr">'+en+'</div></th>'; };
+          h+='<table style="width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed"><colgroup><col style="width:90px"><col style="width:95px"><col style="width:17%"><col style="width:100px"><col style="width:27%"><col style="width:27%"></colgroup><thead><tr>'+th('מס\' הוצאה','Expense no.','right')+th('תאריך','Date')+th('פריט','Item','right')+th('סכום לתורם','Amount to donor')+th('הערה (שיוך)','Note (allocation)','right')+th('הערת הוצאה','Expense note','right')+'</tr></thead><tbody style="vertical-align:top">';
+          var dash='<span style="color:#94a3b8">\u2014</span>', nw='white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;';
+          d.order.forEach(function(k){
+            var row=d.rows[k], r=row.rec;
+            var sn=row.notes.length?esc(row.notes.join(' \u00b7 ')):dash, en=String(r.notes||'').trim()?esc(String(r.notes)):dash;
+            h+='<tr style="border-bottom:1px solid #edf1f5"><td style="padding:10px 8px;text-align:right">'+esc(r.number)+'</td><td style="padding:10px 0;text-align:center">'+esc(r.expenseDate||'')+'</td><td style="padding:10px 6px;text-align:right;'+nw+'">'+(String(r.item||'').trim()?esc(r.item):dash)+'</td><td style="padding:10px 0;text-align:center;font-weight:800">'+f0(row.amount)+'</td><td style="padding:10px 8px;text-align:right;'+nw+'">'+sn+'</td><td style="padding:10px 8px;text-align:right;'+nw+'">'+en+'</td></tr>';
+          });
+          h+='</tbody></table>';
+        }
+        h+='</div>';
+      }
+      h+='</div>';
+    });
+    h+='</div></div></div></div>';
+    wrap.innerHTML=h;
+  };
+  window.v1545Grow=function(n,k){ n.style.height='auto'; if(!n.scrollHeight&&(k||0)<20){ setTimeout(function(){ window.v1545Grow(n,(k||0)+1); },100); return; } n.style.height=Math.max(32,n.scrollHeight+2)+'px'; };
+  window.v1545PtToggle=function(n){ window.__v1545Open=(window.__v1545Open===n?null:n); window.v1545RenderPubTrans(); };
+  window.v1545PtYear=function(v){
+    var g=document.getElementById('expensesYearSel'); if(g){ g.value=v; }
+    if(typeof window.onExpensesYearChange==='function') window.onExpensesYearChange();
+    window.v1545RenderPubTrans();
+  };
+  function visible(){ var c=document.getElementById('expensesSubContent7'); return c&&c.style.display==='block'; }
+  var orig=window.switchExpensesSubTab;
+  if(typeof orig==='function'){
+    window.switchExpensesSubTab=function(n){
+      var r=orig.apply(this,arguments);
+      var c=document.getElementById('expensesSubContent7'), t=document.getElementById('expensesSubTab7');
+      if(c) c.style.display=(n===7?'block':'none');
+      if(t){ t.style.color=(n===7?'#073f3d':'#94a3b8'); t.style.borderBottom=(n===7?'3px solid #073f3d':'none'); }
+      if(n===7) window.v1545RenderPubTrans();
+      return r;
+    };
+  }
+  document.addEventListener('change',function(e){ if(e.target&&e.target.id==='expensesYearSel'&&visible()) setTimeout(window.v1545RenderPubTrans,0); },true);
+})();
+</script>
 <style id="v1515CL-cost-style">
 #tab-expenses #expensesCostTabWrap>div>div{grid-template-columns:240px 230px 130px 140px 200px!important;}
 #tab-expenses #expensesCostTabWrap>div>div>div:nth-child(2){display:block;}
